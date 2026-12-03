@@ -10,7 +10,9 @@ from pathlib import Path
 from app.detection.models import Candidate
 from app.detection.pipeline import detect
 
-DEFAULT_DEV_PATH = Path(__file__).resolve().parent / "dev.jsonl"
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DEV_PATH = _REPO_ROOT / "data" / "eval" / "dev.jsonl"
+DEFAULT_EVAL_DOC_PATH = _REPO_ROOT / "docs" / "evaluation.md"
 
 
 @dataclass(frozen=True)
@@ -24,7 +26,7 @@ class SpanRecord:
 
 @dataclass(frozen=True)
 class EntityMetrics:
-    """Aggregate counts and precision/recall/F1 for one entity type."""
+    """Aggregate counts and precision/recall/F1/leak-rate metrics for one entity type."""
 
     entity_type: str
     support: int
@@ -47,6 +49,12 @@ class EntityMetrics:
         p = self.precision
         r = self.recall
         return (2.0 * p * r / (p + r)) if (p + r) > 0 else 0.0
+
+    @property
+    def leak_rate(self) -> float:
+        """Fraction of ground-truth spans missed by the detector (FN / (TP + FN))."""
+        denom = self.tp + self.fn
+        return self.fn / denom if denom > 0 else 0.0
 
 
 @dataclass(frozen=True)
@@ -126,7 +134,7 @@ def evaluate_records(
     detector: Callable[[str], Sequence[Candidate]] = detect,
 ) -> EvaluationReport:
     """Evaluate a sequence of parsed JSONL records against a detector."""
-    strict_counts: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])  # sup, tp, fp, fn
+    strict_counts: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
     partial_counts: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
     hn_total = 0
     hn_flagged = 0
@@ -182,14 +190,11 @@ def evaluate_records(
             if any(_overlap_len(hn_span, p) > 0 for p in pred_spans):
                 hn_flagged += 1
 
-    strict_metrics = _finalize_metrics(strict_counts)
-    partial_metrics = _finalize_metrics(partial_counts)
-
     return EvaluationReport(
         dataset_name=dataset_name,
         total_docs=len(records),
-        strict=strict_metrics,
-        partial=partial_metrics,
+        strict=_finalize_metrics(strict_counts),
+        partial=_finalize_metrics(partial_counts),
         hard_negatives_total=hn_total,
         hard_negatives_flagged=hn_flagged,
     )
@@ -238,15 +243,15 @@ def evaluate_jsonl(
 
 
 def format_markdown_table(report: EvaluationReport) -> str:
-    """Format strict and partial evaluation metrics as a Markdown table."""
+    """Format strict/partial P, R, F1, and leak rate as a zero-PII Markdown table."""
     lines = [
         f"Dataset: `{report.dataset_name}` ({report.total_docs} synthetic documents)",
-        f"Hard-negative false positives: {report.hard_negatives_flagged} / "
-        f"{report.hard_negatives_total}",
+        f"Hard-negative false positives: `{report.hard_negatives_flagged} / "
+        f"{report.hard_negatives_total}`",
         "",
-        "| Entity Type | Support | Strict P | Strict R | Strict F1 | "
-        "Partial P | Partial R | Partial F1 |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Entity Type | Support | Strict P | Strict R | Strict F1 | Strict Leak | "
+        "Partial P | Partial R | Partial F1 | Partial Leak |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     entity_keys = [k for k in report.strict if k != "MICRO_AVG"] + ["MICRO_AVG"]
     for key in entity_keys:
@@ -254,10 +259,46 @@ def format_markdown_table(report: EvaluationReport) -> str:
         p = report.partial[key]
         lines.append(
             f"| {key} | {s.support} | "
-            f"{s.precision:.4f} | {s.recall:.4f} | {s.f1:.4f} | "
-            f"{p.precision:.4f} | {p.recall:.4f} | {p.f1:.4f} |"
+            f"{s.precision:.4f} | {s.recall:.4f} | {s.f1:.4f} | {s.leak_rate:.4f} | "
+            f"{p.precision:.4f} | {p.recall:.4f} | {p.f1:.4f} | {p.leak_rate:.4f} |"
         )
     return "\n".join(lines)
+
+
+def format_evaluation_document(report: EvaluationReport) -> str:
+    """Build the full docs/evaluation.md Markdown report for a baseline run."""
+    table = format_markdown_table(report)
+    return (
+        "# Evaluation Baseline (`docs/evaluation.md`)\n\n"
+        "## Scope & Methodology\n"
+        "- **Pipeline evaluated:** `normalize -> recognizers "
+        "(regex + T3 validators + EN/HI/Hinglish context scoring) -> overlap resolver`.\n"
+        "- **Config:** Central scoring & context keywords from `app/detection/config.py`.\n"
+        "- **Held-out discipline:** `data/eval/test.jsonl` stays untouched during "
+        "recognizer development.\n"
+        "- **Metric definitions:**\n"
+        "  - **Strict match:** Exact `(entity_type, start, end)` equality in "
+        "original-text coordinates.\n"
+        "  - **Partial match:** 1-to-1 greedy pairing where `entity_type` matches "
+        "and spans overlap (`min(end) > max(start)`).\n"
+        "  - **Leak rate:** `FN / (TP + FN)` (`1 - Recall`), the fraction of ground-truth "
+        "PII spans missed.\n\n"
+        "## Week 1 Baseline Results\n\n"
+        "Generated by:\n"
+        "```bash\n"
+        "python -m eval.run_eval --input data/eval/dev.jsonl --output-md docs/evaluation.md\n"
+        "```\n\n"
+        f"{table}\n\n"
+        "## Interpretation & Known Limitations\n"
+        "- This Week 1 baseline verifies alignment across character-by-character "
+        "normalization, `to_original_span` mapping (Devanagari numerals, zero-width "
+        "obfuscation, spacing/hyphens), T3 checksum validation, and overlap resolution.\n"
+        "- `EmailRecognizer` is verified in unit tests (`tests/unit/test_recognizers.py`); "
+        "`data/eval/dev.jsonl` covers the 6 T4 entity types.\n"
+        "- **Not yet covered (Week 2+):** Unstructured natural prose without template cues, "
+        "OCR errors, ambiguous numeric entities (bank account numbers, cards, DOBs), "
+        "and NER entities (`PERSON`, `LOCATION`, `ORGANIZATION`).\n"
+    )
 
 
 def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -270,6 +311,12 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=DEFAULT_DEV_PATH,
         help="Path to the JSONL evaluation split (default: data/eval/dev.jsonl).",
     )
+    parser.add_argument(
+        "--output-md",
+        type=Path,
+        default=None,
+        help="Optional path to write the Markdown evaluation report (e.g. docs/evaluation.md).",
+    )
     return parser.parse_args(argv)
 
 
@@ -277,6 +324,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _parse_args(argv)
     report = evaluate_jsonl(args.input)
     print(format_markdown_table(report))
+    if args.output_md is not None:
+        args.output_md.parent.mkdir(parents=True, exist_ok=True)
+        args.output_md.write_text(format_evaluation_document(report), encoding="utf-8")
+        print(f"\nSaved evaluation report to {args.output_md}")
     return 0
 
 

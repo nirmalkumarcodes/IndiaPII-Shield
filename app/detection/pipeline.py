@@ -3,16 +3,19 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Protocol
 
+from app.detection.config import DEFAULT_DETECTION_CONFIG, DetectionConfig
 from app.detection.models import Candidate
 from app.detection.normalize import NormalizedText, normalize
 from app.detection.recognizers import (
     AadhaarRecognizer,
+    EmailRecognizer,
     GstinRecognizer,
     IfscRecognizer,
     PanRecognizer,
     PhoneRecognizer,
     UpiRecognizer,
 )
+from app.detection.resolver import resolve_overlaps
 
 
 class _NormalizedRecognizer(Protocol):
@@ -21,43 +24,34 @@ class _NormalizedRecognizer(Protocol):
     def find_normalized(self, norm: NormalizedText) -> list[Candidate]: ...
 
 
-DEFAULT_RECOGNIZERS: tuple[_NormalizedRecognizer, ...] = (
-    AadhaarRecognizer(),
-    GstinRecognizer(),
-    PanRecognizer(),
-    IfscRecognizer(),
-    UpiRecognizer(),
-    PhoneRecognizer(),
-)
-
-
-def _overlaps(a: Candidate, b: Candidate) -> bool:
-    return min(a.end, b.end) > max(a.start, b.start)
-
-
-def resolve_overlaps(candidates: Sequence[Candidate]) -> list[Candidate]:
-    """Keep non-overlapping spans, preferring higher confidence then longer span."""
-    ranked = sorted(
-        candidates,
-        key=lambda c: (-c.confidence, -(c.end - c.start), c.start, c.entity_type),
+def build_default_recognizers(
+    config: DetectionConfig = DEFAULT_DETECTION_CONFIG,
+) -> tuple[_NormalizedRecognizer, ...]:
+    """Build the default ordered recognizer tuple from config."""
+    return (
+        AadhaarRecognizer(config),
+        GstinRecognizer(config),
+        PanRecognizer(config),
+        IfscRecognizer(config),
+        EmailRecognizer(config),
+        UpiRecognizer(config),
+        PhoneRecognizer(config),
     )
-    selected: list[Candidate] = []
-    for candidate in ranked:
-        if any(_overlaps(candidate, kept) for kept in selected):
-            continue
-        selected.append(candidate)
 
-    selected.sort(key=lambda c: (c.start, c.end, c.entity_type))
-    return selected
+
+DEFAULT_RECOGNIZERS: tuple[_NormalizedRecognizer, ...] = build_default_recognizers()
 
 
 def detect(
     text: str,
-    recognizers: Sequence[_NormalizedRecognizer] = DEFAULT_RECOGNIZERS,
+    *,
+    config: DetectionConfig = DEFAULT_DETECTION_CONFIG,
+    recognizers: Sequence[_NormalizedRecognizer] | None = None,
 ) -> list[Candidate]:
     """Normalize text once, run all recognizers, and resolve overlapping spans."""
     norm = normalize(text)
+    active = recognizers if recognizers is not None else build_default_recognizers(config)
     raw_candidates: list[Candidate] = []
-    for recognizer in recognizers:
+    for recognizer in active:
         raw_candidates.extend(recognizer.find_normalized(norm))
     return resolve_overlaps(raw_candidates)

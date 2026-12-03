@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 
+from app.detection.config import DEFAULT_DETECTION_CONFIG, DetectionConfig
 from app.detection.models import Candidate
 from app.detection.normalize import NormalizedText, normalize
 from app.detection.recognizers._base import find_regex_candidates
@@ -10,7 +11,6 @@ from app.detection.validators import is_valid_pan
 _PATTERN = re.compile(
     r"(?<![0-9A-Za-z])[A-Za-z]{3}[ABCFGHLJPTabcfghljpt][A-Za-z][0-9]{4}[A-Za-z](?![0-9A-Za-z])"
 )
-_CONTEXT_KEYWORDS = ("pan", "permanent account", "income tax", "पैन")
 
 
 class PanRecognizer:
@@ -18,15 +18,17 @@ class PanRecognizer:
 
     entity_type = "PAN"
 
+    def __init__(self, config: DetectionConfig = DEFAULT_DETECTION_CONFIG) -> None:
+        self._config = config
+
     def find_normalized(self, norm: NormalizedText) -> list[Candidate]:
         return find_regex_candidates(
             norm,
             entity_type=self.entity_type,
             pattern=_PATTERN,
-            base_confidence=0.85,
-            base_source="regex",
-            context_keywords=_CONTEXT_KEYWORDS,
-            context_boost=0.10,
+            rule=self._config.rule_for(self.entity_type),
+            window=self._config.context_window_chars,
+            max_confidence=self._config.max_confidence,
             validator=is_valid_pan,
         )
 
