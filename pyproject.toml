@@ -33,7 +33,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.12"
 strict = true
 explicit_package_bases = true
-files = ["app", "data", "tests"]
+files = ["app", "data", "eval", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

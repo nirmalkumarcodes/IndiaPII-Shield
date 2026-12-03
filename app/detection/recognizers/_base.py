@@ -3,10 +3,9 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterable
 
+from app.detection.config import RecognizerRuleConfig
 from app.detection.models import Candidate, SourceType
 from app.detection.normalize import NormalizedText
-
-_CONTEXT_WINDOW_CHARS = 50
 
 
 def has_context_keyword(
@@ -15,7 +14,7 @@ def has_context_keyword(
     end: int,
     keywords: Iterable[str],
     *,
-    window: int = _CONTEXT_WINDOW_CHARS,
+    window: int,
 ) -> bool:
     """Check whether any domain keyword appears near a candidate span."""
     left = max(0, start - window)
@@ -29,10 +28,9 @@ def find_regex_candidates(
     *,
     entity_type: str,
     pattern: re.Pattern[str],
-    base_confidence: float,
-    base_source: SourceType,
-    context_keywords: Iterable[str],
-    context_boost: float,
+    rule: RecognizerRuleConfig,
+    window: int,
+    max_confidence: float,
     validator: Callable[[str], bool] | None = None,
 ) -> list[Candidate]:
     """Run a compiled pattern + optional validator + context boost over normalized text.
@@ -47,10 +45,10 @@ def find_regex_candidates(
             continue
 
         start, end = match.span()
-        confidence = base_confidence
-        source: SourceType = base_source
-        if has_context_keyword(norm.text, start, end, context_keywords):
-            confidence = min(0.99, round(base_confidence + context_boost, 4))
+        confidence = rule.base_confidence
+        source: SourceType = rule.base_source
+        if has_context_keyword(norm.text, start, end, rule.context_keywords, window=window):
+            confidence = min(max_confidence, round(rule.base_confidence + rule.context_boost, 4))
             source = "context"
 
         orig_start, orig_end = norm.to_original_span(start, end)
