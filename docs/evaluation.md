@@ -41,3 +41,5 @@ Hard-negative false positives: `1 / 225`
 - This Week 1 baseline verifies alignment across character-by-character normalization, `to_original_span` mapping (Devanagari numerals, zero-width obfuscation, spacing/hyphens), T3 checksum validation, and overlap resolution.
 - `EmailRecognizer` is verified in unit tests (`tests/unit/test_recognizers.py`); `data/eval/dev.jsonl` covers the 6 T4 entity types.
 - **Not yet covered (Week 2+):** Unstructured natural prose without template cues, OCR errors, ambiguous numeric entities (bank account numbers, cards, DOBs), and NER entities (`PERSON`, `LOCATION`, `ORGANIZATION`).
+
+- **Test split rule:** test split is used only for final reports
