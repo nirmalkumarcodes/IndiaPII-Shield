@@ -45,9 +45,19 @@ def find_regex_candidates(
             continue
 
         start, end = match.span()
+        has_context = has_context_keyword(
+            norm.text,
+            start,
+            end,
+            rule.context_keywords,
+            window=window,
+        )
+        if rule.require_context and not has_context:
+            continue
+
         confidence = rule.base_confidence
         source: SourceType = rule.base_source
-        if has_context_keyword(norm.text, start, end, rule.context_keywords, window=window):
+        if has_context:
             confidence = min(max_confidence, round(rule.base_confidence + rule.context_boost, 4))
             source = "context"
 

@@ -14,6 +14,7 @@ class RecognizerRuleConfig:
     context_boost: float
     base_source: SourceType
     context_keywords: tuple[str, ...]
+    require_context: bool = False
 
 
 @dataclass(frozen=True)
@@ -39,11 +40,32 @@ DEFAULT_DETECTION_CONFIG = DetectionConfig(
             base_source="checksum",
             context_keywords=("aadhaar", "aadhar", "uid", "uidai", "आधार"),
         ),
+        "AADHAAR_VID": RecognizerRuleConfig(
+            base_confidence=0.91,
+            context_boost=0.08,
+            base_source="checksum",
+            context_keywords=("vid", "virtual id", "aadhaar vid", "वर्चुअल आईडी", "वीआईडी"),
+        ),
         "GSTIN": RecognizerRuleConfig(
             base_confidence=0.92,
             context_boost=0.07,
             base_source="checksum",
             context_keywords=("gstin", "gst", "tax", "जीएसटी"),
+        ),
+        "CARD_NUMBER": RecognizerRuleConfig(
+            base_confidence=0.88,
+            context_boost=0.09,
+            base_source="checksum",
+            context_keywords=(
+                "card",
+                "visa",
+                "mastercard",
+                "rupay",
+                "debit",
+                "credit",
+                "cvv",
+                "कार्ड",
+            ),
         ),
         "PAN": RecognizerRuleConfig(
             base_confidence=0.85,
@@ -87,6 +109,79 @@ DEFAULT_DETECTION_CONFIG = DetectionConfig(
             context_boost=0.09,
             base_source="regex",
             context_keywords=("email", "e-mail", "mail", "ईमेल", "मेल"),
+        ),
+        "BANK_ACCOUNT": RecognizerRuleConfig(
+            base_confidence=0.65,
+            context_boost=0.25,
+            base_source="regex",
+            context_keywords=(
+                "account",
+                "acct",
+                "a/c",
+                "acc no",
+                "bank account",
+                "खाता",
+                "अकाउंट",
+            ),
+            require_context=True,
+        ),
+        "PIN_CODE": RecognizerRuleConfig(
+            base_confidence=0.60,
+            context_boost=0.25,
+            base_source="regex",
+            context_keywords=("pin", "pincode", "pin code", "postal", "zip", "पिन", "पिन कोड"),
+            require_context=True,
+        ),
+        "DOB": RecognizerRuleConfig(
+            base_confidence=0.65,
+            context_boost=0.25,
+            base_source="regex",
+            context_keywords=(
+                "dob",
+                "d.o.b",
+                "date of birth",
+                "birth date",
+                "born",
+                "जन्म तिथि",
+                "जन्मदिन",
+            ),
+            require_context=True,
+        ),
+        "VOTER_ID": RecognizerRuleConfig(
+            base_confidence=0.82,
+            context_boost=0.13,
+            base_source="regex",
+            context_keywords=("voter", "epic", "election", "मतदाता", "वोटर"),
+        ),
+        "PASSPORT": RecognizerRuleConfig(
+            base_confidence=0.70,
+            context_boost=0.22,
+            base_source="regex",
+            context_keywords=("passport", "पासपोर्ट"),
+            require_context=True,
+        ),
+        "VEHICLE_REG": RecognizerRuleConfig(
+            base_confidence=0.82,
+            context_boost=0.13,
+            base_source="regex",
+            context_keywords=("vehicle", "rc", "car", "bike", "registration", "वाहन", "गाड़ी"),
+        ),
+        "PERSON": RecognizerRuleConfig(
+            base_confidence=0.78,
+            context_boost=0.12,
+            base_source="ner",
+            context_keywords=(
+                "name:",
+                "mr.",
+                "mrs.",
+                "ms.",
+                "smt.",
+                "shri",
+                "s/o",
+                "d/o",
+                "w/o",
+                "नाम:",
+            ),
         ),
     },
 )

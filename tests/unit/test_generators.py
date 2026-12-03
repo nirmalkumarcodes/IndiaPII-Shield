@@ -8,10 +8,12 @@ from faker import Faker
 from app.detection.normalize import normalize
 from app.detection.validators import (
     is_valid_aadhaar,
+    is_valid_card_number,
     is_valid_gstin,
     is_valid_ifsc,
     is_valid_indian_mobile,
     is_valid_pan,
+    is_valid_verhoeff,
 )
 from data.generators.entities import (
     generate_entity,
@@ -42,6 +44,13 @@ def _assert_valid_entity(entity_type: str, value: str) -> None:
         assert sep == "@"
         assert len(local) >= 2
         assert len(domain) >= 3
+    elif entity_type == "CARD_NUMBER":
+        assert is_valid_card_number(value) is True
+    elif entity_type == "AADHAAR_VID":
+        digits = value.replace(" ", "").replace("-", "")
+        assert len(digits) == 16 and is_valid_verhoeff(digits) is True
+    elif entity_type in {"BANK_ACCOUNT", "PIN_CODE", "DOB", "VOTER_ID", "PASSPORT", "VEHICLE_REG"}:
+        assert len(value) >= 6
     else:
         raise AssertionError(f"Unexpected entity type: {entity_type}")
 
@@ -111,7 +120,22 @@ def test_generate_split_span_alignment_coverage_and_normalization() -> None:
         for prev, curr in zip(occupied, occupied[1:], strict=False):
             assert prev[1] <= curr[0]
 
-    assert seen_entity_types == {"AADHAAR", "PAN", "GSTIN", "IFSC", "UPI_ID", "PHONE"}
+    assert {
+        "AADHAAR",
+        "PAN",
+        "GSTIN",
+        "IFSC",
+        "UPI_ID",
+        "PHONE",
+        "CARD_NUMBER",
+        "AADHAAR_VID",
+        "BANK_ACCOUNT",
+        "PIN_CODE",
+        "DOB",
+        "VOTER_ID",
+        "PASSPORT",
+        "VEHICLE_REG",
+    }.issubset(seen_entity_types)
     assert has_empty_pii_doc is True
 
 

@@ -26,3 +26,10 @@ def test_resolve_overlaps_tie_breaks_by_longer_span() -> None:
     long_span = Candidate(entity_type="GSTIN", start=0, end=15, confidence=0.90, source="checksum")
     resolved = resolve_overlaps([short, long_span])
     assert resolved == [long_span]
+
+
+def test_resolve_overlaps_structured_id_beats_ner_even_at_lower_confidence() -> None:
+    structured = Candidate(entity_type="PAN", start=5, end=15, confidence=0.70, source="regex")
+    ner_hit = Candidate(entity_type="PERSON", start=3, end=16, confidence=0.96, source="ner")
+    resolved = resolve_overlaps([ner_hit, structured])
+    assert resolved == [structured]
