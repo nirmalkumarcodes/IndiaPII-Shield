@@ -48,7 +48,7 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
 
     records = []
-    with open(INPUT_FILE, "r", encoding="utf-8") as infile:
+    with open(INPUT_FILE, encoding="utf-8") as infile:
         for idx, raw_line in enumerate(infile, start=1):
             line = raw_line.rstrip("\r\n")
             if not line.strip():

@@ -84,38 +84,3 @@ def test_detect_pipeline_combines_structured_ids_and_ner_with_overlap_rules() ->
         ("PAN", "ABCPK0000F"),
         ("LOCATION", "Mumbai"),
     ]
-
-
-@pytest.mark.parametrize("cue", ["Name:", "Mr.", "Smt.", "S/o"])
-def test_person_context_cues_boost_confidence(cue: str) -> None:
-    text = f"{cue} Aarav lives in Pune"
-    name_start = text.index("Aarav")
-    ner = NerRecognizer(
-        predictor=lambda _t: [RawNerSpan(label="PER", start=name_start, end=name_start + 5, score=0.78)]
-    )
-    hits = ner.find(text)
-    assert len(hits) == 1
-    assert hits[0].entity_type == "PERSON"
-    assert hits[0].confidence == 0.90
-
-
-def test_detect_pipeline_combines_structured_ids_and_ner_with_overlap_rules() -> None:
-    text = "Name: Aarav, PAN: ABCPK0000F, City: Mumbai"
-    aarav_start = text.index("Aarav")
-    pan_start = text.index("ABCPK0000F")
-    mumbai_start = text.index("Mumbai")
-
-    ner = NerRecognizer(
-        predictor=lambda _t: [
-            RawNerSpan(label="PER", start=aarav_start, end=aarav_start + 5, score=0.80),
-            # Overlapping false-positive NER span on PAN must lose to structured PAN
-            RawNerSpan(label="ORG", start=pan_start, end=pan_start + 10, score=0.99),
-            RawNerSpan(label="LOC", start=mumbai_start, end=mumbai_start + 6, score=0.85),
-        ]
-    )
-    hits = detect(text, ner_recognizer=ner)
-    assert [(h.entity_type, text[h.start : h.end]) for h in hits] == [
-        ("PERSON", "Aarav"),
-        ("PAN", "ABCPK0000F"),
-        ("LOCATION", "Mumbai"),
-    ]

@@ -7,7 +7,10 @@ name = "indiapii-shield"
 version = "0.1.0"
 description = "Backend PII firewall for LLM apps, RAG pipelines, and AI agents focused on Indian personal data."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -17,6 +20,7 @@ dev = [
     "hypothesis>=6.100",
     "pre-commit>=4.0",
     "faker>=33.0",
+    "types-PyYAML>=6.0",
 ]
 ner = [
     "spacy>=3.7",
