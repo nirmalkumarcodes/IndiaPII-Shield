@@ -17,19 +17,29 @@ python -m eval.run_eval --input data/eval/dev.jsonl --output-md docs/evaluation.
 ```
 
 Dataset: `dev.jsonl` (100 synthetic documents)
-Hard-negative false positives: `0 / 256`
+Hard-negative false positives: `1 / 225`
 
 | Entity Type | Support | Strict P | Strict R | Strict F1 | Strict Leak | Partial P | Partial R | Partial F1 | Partial Leak |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| AADHAAR | 36 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| GSTIN | 28 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| IFSC | 58 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| PAN | 58 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| PHONE | 65 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| UPI_ID | 50 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| MICRO_AVG | 295 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| AADHAAR | 28 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| AADHAAR_VID | 11 | 0.9167 | 1.0000 | 0.9565 | 0.0000 | 0.9167 | 1.0000 | 0.9565 | 0.0000 |
+| BANK_ACCOUNT | 11 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| CARD_NUMBER | 11 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| DOB | 16 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| GSTIN | 23 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| IFSC | 52 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| PAN | 45 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| PASSPORT | 11 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| PHONE | 50 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| PIN_CODE | 16 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| UPI_ID | 39 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| VEHICLE_REG | 16 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| VOTER_ID | 16 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| MICRO_AVG | 345 | 0.9971 | 1.0000 | 0.9986 | 0.0000 | 0.9971 | 1.0000 | 0.9986 | 0.0000 |
 
 ## Interpretation & Known Limitations
 - This Week 1 baseline verifies alignment across character-by-character normalization, `to_original_span` mapping (Devanagari numerals, zero-width obfuscation, spacing/hyphens), T3 checksum validation, and overlap resolution.
 - `EmailRecognizer` is verified in unit tests (`tests/unit/test_recognizers.py`); `data/eval/dev.jsonl` covers the 6 T4 entity types.
 - **Not yet covered (Week 2+):** Unstructured natural prose without template cues, OCR errors, ambiguous numeric entities (bank account numbers, cards, DOBs), and NER entities (`PERSON`, `LOCATION`, `ORGANIZATION`).
+
+- **Test split rule:** test split is used only for final reports

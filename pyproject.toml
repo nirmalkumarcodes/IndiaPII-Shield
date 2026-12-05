@@ -7,7 +7,10 @@ name = "indiapii-shield"
 version = "0.1.0"
 description = "Backend PII firewall for LLM apps, RAG pipelines, and AI agents focused on Indian personal data."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -17,6 +20,12 @@ dev = [
     "hypothesis>=6.100",
     "pre-commit>=4.0",
     "faker>=33.0",
+    "types-PyYAML>=6.0",
+]
+ner = [
+    "spacy>=3.7",
+    "transformers>=4.44",
+    "torch>=2.4",
 ]
 
 [tool.setuptools.packages.find]
@@ -38,3 +47,6 @@ files = ["app", "data", "eval", "tests"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = [
+    "ner: tests that require optional NER dependencies (spacy, transformers, torch)",
+]

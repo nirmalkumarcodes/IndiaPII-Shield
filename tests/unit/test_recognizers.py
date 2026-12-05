@@ -2,14 +2,22 @@ from app.detection.config import DEFAULT_DETECTION_CONFIG, DetectionConfig, Reco
 from app.detection.pipeline import detect
 from app.detection.recognizers import (
     AadhaarRecognizer,
+    AadhaarVidRecognizer,
+    BankAccountRecognizer,
+    CardRecognizer,
+    DobRecognizer,
     EmailRecognizer,
     GstinRecognizer,
     IfscRecognizer,
     PanRecognizer,
+    PassportRecognizer,
     PhoneRecognizer,
+    PinCodeRecognizer,
     UpiRecognizer,
+    VehicleRegRecognizer,
+    VoterIdRecognizer,
 )
-from app.detection.validators import gstin_check_char, verhoeff_check_digit
+from app.detection.validators import gstin_check_char, luhn_check_digit, verhoeff_check_digit
 
 
 def test_aadhaar_recognizer_handles_obfuscation_and_devanagari() -> None:
@@ -115,3 +123,45 @@ def test_custom_config_overrides_confidence_and_keywords() -> None:
     assert len(hits) == 1
     assert hits[0].confidence == 0.85
     assert hits[0].source == "context"
+
+
+def test_card_and_aadhaar_vid_recognizers() -> None:
+    card = "400000000000000" + luhn_check_digit("400000000000000")
+    card_raw = f"Debit card: {card[:4]}-{card[4:8]}-{card[8:12]}-{card[12:]}"
+    card_hits = CardRecognizer().find(card_raw)
+    assert len(card_hits) == 1
+    assert card_hits[0].entity_type == "CARD_NUMBER"
+    assert card_hits[0].source == "context"
+
+    vid = "123456789012345" + verhoeff_check_digit("123456789012345")
+    vid_raw = f"Aadhaar VID: {vid[:4]} {vid[4:8]} {vid[8:12]} {vid[12:]}"
+    vid_hits = AadhaarVidRecognizer().find(vid_raw)
+    assert len(vid_hits) == 1
+    assert vid_hits[0].entity_type == "AADHAAR_VID"
+    assert vid_hits[0].source == "context"
+
+
+def test_weak_patterns_require_context_words() -> None:
+    # Without context: must NOT match
+    assert BankAccountRecognizer().find("Ref 123456789012") == []
+    assert PinCodeRecognizer().find("Zone 560001") == []
+    assert DobRecognizer().find("Statement Date: 12/05/1995") == []
+    assert PassportRecognizer().find("Ticket R1234567") == []
+
+    # With context: must match
+    assert len(BankAccountRecognizer().find("Bank account: 123456789012")) == 1
+    assert len(PinCodeRecognizer().find("PIN code: 560001")) == 1
+    assert len(DobRecognizer().find("DOB: 12/05/1995")) == 1
+    assert len(PassportRecognizer().find("Passport: R1234567")) == 1
+
+
+def test_voter_id_and_vehicle_reg_recognizers() -> None:
+    voter_hits = VoterIdRecognizer().find("Voter ID: ABC1234567")
+    assert len(voter_hits) == 1
+    assert voter_hits[0].entity_type == "VOTER_ID"
+    assert voter_hits[0].source == "context"
+
+    vehicle_hits = VehicleRegRecognizer().find("Vehicle RC: MH-12-AB-1234")
+    assert len(vehicle_hits) == 1
+    assert vehicle_hits[0].entity_type == "VEHICLE_REG"
+    assert vehicle_hits[0].source == "context"

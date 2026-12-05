@@ -11,10 +11,16 @@ def overlaps(a: Candidate, b: Candidate) -> bool:
 
 
 def resolve_overlaps(candidates: Sequence[Candidate]) -> list[Candidate]:
-    """Select non-overlapping spans, preferring higher confidence then longer span."""
+    """Select non-overlapping spans: structured IDs beat NER, then confidence, then length."""
     ranked = sorted(
         candidates,
-        key=lambda c: (-c.confidence, -(c.end - c.start), c.start, c.entity_type),
+        key=lambda c: (
+            1 if c.source == "ner" else 0,
+            -c.confidence,
+            -(c.end - c.start),
+            c.start,
+            c.entity_type,
+        ),
     )
     selected: list[Candidate] = []
     for candidate in ranked:

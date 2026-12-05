@@ -101,4 +101,44 @@ def inject_variation(
             tags.append("zero_width")
         return surface, tuple(tags)
 
+    if entity_type in ("CARD_NUMBER", "AADHAAR_VID"):
+        fmt = rng.choice(("canonical", "spaces", "hyphens"))
+        if fmt == "spaces":
+            surface = " ".join(canonical[i : i + 4] for i in range(0, len(canonical), 4))
+            tags.append("spaces")
+        elif fmt == "hyphens":
+            surface = "-".join(canonical[i : i + 4] for i in range(0, len(canonical), 4))
+            tags.append("hyphens")
+        else:
+            tags.append("canonical")
+        if allow_obfuscation and rng.random() < 0.15:
+            surface = to_devanagari_digits(surface)
+            tags.append("devanagari_digits")
+        if allow_obfuscation and rng.random() < 0.15:
+            surface = insert_zero_width(rng, surface)
+            tags.append("zero_width")
+        return surface, tuple(tags)
+
+    if entity_type in ("BANK_ACCOUNT", "PIN_CODE", "DOB"):
+        if allow_obfuscation and rng.random() < 0.15:
+            surface = to_devanagari_digits(surface)
+            tags.append("devanagari_digits")
+        else:
+            tags.append("canonical")
+        return surface, tuple(tags)
+
+    if entity_type in ("VOTER_ID", "PASSPORT", "VEHICLE_REG"):
+        if entity_type == "VEHICLE_REG" and rng.random() < 0.4:
+            surface = f"{canonical[:2]}-{canonical[2:4]}-{canonical[4:6]}-{canonical[6:]}"
+            tags.append("hyphens")
+        elif rng.random() < 0.25:
+            surface = surface.lower()
+            tags.append("lowercase")
+        else:
+            tags.append("canonical")
+        if allow_obfuscation and rng.random() < 0.15:
+            surface = insert_zero_width(rng, surface, count=1)
+            tags.append("zero_width")
+        return surface, tuple(tags)
+
     raise ValueError(f"Unsupported entity type: {entity_type}")

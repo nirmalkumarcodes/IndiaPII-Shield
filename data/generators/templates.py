@@ -60,7 +60,7 @@ TEMPLATES: tuple[DocumentTemplate, ...] = (
         domain="kyc_form",
         language="en",
         body=(
-            "KYC Verification Form ({fill:city}, PIN {neg:pin_code})\n"
+            "KYC Verification Form ({fill:city}, Zone {neg:pin_code})\n"
             "Aadhaar No: {ent:AADHAAR} | PAN: {ent:PAN}\n"
             "Contact Phone: {ent:PHONE} | Form Ref: {neg:non_aadhaar_12digit} | "
             "Submitted On: {neg:date}"
@@ -80,7 +80,7 @@ TEMPLATES: tuple[DocumentTemplate, ...] = (
         domain="kyc_form",
         language="hi",
         body=(
-            "केवाईसी (KYC) आवेदन पत्र | शहर: {fill:city} पिन कोड: {neg:pin_code}\n"
+            "केवाईसी (KYC) आवेदन पत्र | शहर: {fill:city} ज़ोन कोड: {neg:pin_code}\n"
             "आधार संख्या: {ent:AADHAAR} | पैन कार्ड: {ent:PAN}\n"
             "मोबाइल नंबर: {ent:PHONE} | बैंक IFSC: {ent:IFSC} | "
             "आवेदन संख्या: {neg:non_aadhaar_12digit}"
@@ -133,7 +133,7 @@ TEMPLATES: tuple[DocumentTemplate, ...] = (
         has_pii=False,
         body=(
             "Customer: Checking status of order {neg:order_id} dated {neg:date}.\n"
-            "Agent: Shipment {neg:tracking_number} to PIN {neg:pin_code} is in transit. "
+            "Agent: Shipment {neg:tracking_number} to Zone {neg:pin_code} is in transit. "
             "Reference batch {neg:non_aadhaar_12digit} and UTR {neg:utr_ref} logged."
         ),
     ),
@@ -151,9 +151,47 @@ TEMPLATES: tuple[DocumentTemplate, ...] = (
         language="hi",
         has_pii=False,
         body=(
-            "दस्तावेज़ ट्रैकिंग सूचना: शहर {fill:city}, पिन {neg:pin_code}, "
+            "दस्तावेज़ ट्रैकिंग सूचना: शहर {fill:city}, ज़ोन {neg:pin_code}, "
             "कूरियर नंबर {neg:tracking_number}, रसीद क्रमांक {neg:non_aadhaar_12digit}, "
             "तिथि {neg:date}।"
+        ),
+    ),
+    # --- T6 Extended Entities (Card, VID, Bank Account, PIN, DOB, Voter ID, Passport, Vehicle) ---
+    DocumentTemplate(
+        domain="bank_statement",
+        language="en",
+        body=(
+            "Card Statement | Card No: {ent:CARD_NUMBER} | Bank Account: {ent:BANK_ACCOUNT}\n"
+            "Branch IFSC: {ent:IFSC} | Statement Date: {neg:date} | "
+            "Batch: {neg:non_card_16digit} | Ref: {neg:ref_code_8}"
+        ),
+    ),
+    DocumentTemplate(
+        domain="kyc_form",
+        language="en",
+        body=(
+            "KYC Extended Profile | DOB: {ent:DOB} | PIN Code: {ent:PIN_CODE}\n"
+            "Aadhaar VID: {ent:AADHAAR_VID} | Voter ID: {ent:VOTER_ID}\n"
+            "Passport: {ent:PASSPORT} | Vehicle RC: {ent:VEHICLE_REG}"
+        ),
+    ),
+    DocumentTemplate(
+        domain="kyc_form",
+        language="hi",
+        body=(
+            "विस्तृत केवाईसी | जन्म तिथि: {ent:DOB} | पिन कोड: {ent:PIN_CODE}\n"
+            "वर्चुअल आईडी: {ent:AADHAAR_VID} | मतदाता पहचान: {ent:VOTER_ID}\n"
+            "पासपोर्ट: {ent:PASSPORT} | वाहन नंबर: {ent:VEHICLE_REG}"
+        ),
+    ),
+    DocumentTemplate(
+        domain="support_chat",
+        language="hinglish",
+        body=(
+            "User: Mera debit card {ent:CARD_NUMBER} block ho gaya, "
+            "account {ent:BANK_ACCOUNT} aur PIN code {ent:PIN_CODE} hai.\n"
+            "Agent: DOB {ent:DOB}, Voter ID {ent:VOTER_ID} aur vehicle {ent:VEHICLE_REG} "
+            "verify ho gaya. Ticket {neg:ref_code_8} aur ref {neg:non_card_16digit} closed."
         ),
     ),
 )

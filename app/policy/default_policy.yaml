@@ -1,0 +1,73 @@
+version: 1
+default_action: redact
+fail_closed: true
+
+entities:
+  AADHAAR:
+    action: tokenize
+    min_confidence: 0.85
+    keep_last: 4
+  AADHAAR_VID:
+    action: tokenize
+    min_confidence: 0.85
+    keep_last: 4
+  PAN:
+    action: tokenize
+    min_confidence: 0.80
+    keep_last: 2
+  GSTIN:
+    action: mask
+    min_confidence: 0.85
+    keep_last: 3
+  IFSC:
+    action: allow
+    min_confidence: 0.80
+  UPI_ID:
+    action: tokenize
+    min_confidence: 0.80
+    keep_last: 0
+  PHONE:
+    action: mask
+    min_confidence: 0.75
+    keep_last: 4
+  EMAIL:
+    action: tokenize
+    min_confidence: 0.80
+    keep_last: 0
+  CARD_NUMBER:
+    action: mask
+    min_confidence: 0.85
+    keep_last: 4
+  BANK_ACCOUNT:
+    action: tokenize
+    min_confidence: 0.80
+    keep_last: 4
+  PIN_CODE:
+    action: allow
+    min_confidence: 0.75
+  DOB:
+    action: redact
+    min_confidence: 0.80
+  VOTER_ID:
+    action: tokenize
+    min_confidence: 0.80
+    keep_last: 3
+  PASSPORT:
+    action: tokenize
+    min_confidence: 0.80
+    keep_last: 2
+  VEHICLE_REG:
+    action: mask
+    min_confidence: 0.80
+    keep_last: 4
+  PERSON:
+    action: tokenize
+    min_confidence: 0.70
+    keep_last: 0
+  LOCATION:
+    action: mask
+    min_confidence: 0.70
+    keep_last: 0
+  ORG:
+    action: allow
+    min_confidence: 0.50

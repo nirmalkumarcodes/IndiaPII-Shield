@@ -5,15 +5,24 @@ from typing import Protocol
 
 from app.detection.config import DEFAULT_DETECTION_CONFIG, DetectionConfig
 from app.detection.models import Candidate
+from app.detection.ner import NerRecognizer
 from app.detection.normalize import NormalizedText, normalize
 from app.detection.recognizers import (
     AadhaarRecognizer,
+    AadhaarVidRecognizer,
+    BankAccountRecognizer,
+    CardRecognizer,
+    DobRecognizer,
     EmailRecognizer,
     GstinRecognizer,
     IfscRecognizer,
     PanRecognizer,
+    PassportRecognizer,
     PhoneRecognizer,
+    PinCodeRecognizer,
     UpiRecognizer,
+    VehicleRegRecognizer,
+    VoterIdRecognizer,
 )
 from app.detection.resolver import resolve_overlaps
 
@@ -30,12 +39,20 @@ def build_default_recognizers(
     """Build the default ordered recognizer tuple from config."""
     return (
         AadhaarRecognizer(config),
+        AadhaarVidRecognizer(config),
         GstinRecognizer(config),
+        CardRecognizer(config),
         PanRecognizer(config),
         IfscRecognizer(config),
         EmailRecognizer(config),
         UpiRecognizer(config),
         PhoneRecognizer(config),
+        BankAccountRecognizer(config),
+        PinCodeRecognizer(config),
+        DobRecognizer(config),
+        VoterIdRecognizer(config),
+        PassportRecognizer(config),
+        VehicleRegRecognizer(config),
     )
 
 
@@ -47,11 +64,23 @@ def detect(
     *,
     config: DetectionConfig = DEFAULT_DETECTION_CONFIG,
     recognizers: Sequence[_NormalizedRecognizer] | None = None,
+    ner_recognizer: NerRecognizer | None = None,
+    use_ner: bool = True,
 ) -> list[Candidate]:
-    """Normalize text once, run all recognizers, and resolve overlapping spans."""
+    """Normalize text once, run all recognizers + optional NER, and resolve overlaps."""
     norm = normalize(text)
     active = recognizers if recognizers is not None else build_default_recognizers(config)
     raw_candidates: list[Candidate] = []
     for recognizer in active:
         raw_candidates.extend(recognizer.find_normalized(norm))
+
+    if use_ner:
+        ner = ner_recognizer if ner_recognizer is not None else NerRecognizer(config=config)
+        try:
+            raw_candidates.extend(ner.find(text))
+        except ImportError:
+            # Optional .[ner] dependencies not installed; keep structured detection running.
+            if ner_recognizer is not None:
+                raise
+
     return resolve_overlaps(raw_candidates)
