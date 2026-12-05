@@ -1,0 +1,5 @@
+vendor_id,vendor_name,annual_value_usd,payment_terms,contact_email,contact_phone,iban
+VND-101,CloudScale Ltd,42000,Net-30,vikram.rao@cloudscale.example,+91-91234-56789,DE89370400440532013000
+VND-102,DataVault Inc,18500,Net-45,billing@datavault.example,+91-92345-67890,GB29NWBK60161331926819
+VND-103,Apex AI,75000,Net-15,accounts@apexai.example,+91-93456-78901,FR7630006000011234567890189
+VND-104,NexGen Ops,9200,Net-30,finance@nexgenops.example,+91-94567-89012,NL91ABNA0417164300

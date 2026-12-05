@@ -1,135 +1,100 @@
-from __future__ import annotations
-
 import os
 
 import pytest
 from cryptography.exceptions import InvalidTag
 
 from app.vault.crypto import (
-    DerivedKeys,
     VaultEntry,
+    build_aad,
     decrypt,
     derive_keys,
     encrypt,
     generate_dek,
     hmac_token,
 )
+from app.vault.keys import LocalKeyProvider
 
 
-def test_generate_dek_returns_32_bytes() -> None:
-    dek = generate_dek()
-    assert len(dek) == 32
-
-
-def test_generate_dek_is_random() -> None:
+def test_generate_dek_length_and_uniqueness() -> None:
     dek1 = generate_dek()
     dek2 = generate_dek()
+    assert len(dek1) == 32
+    assert len(dek2) == 32
     assert dek1 != dek2
 
 
-def test_derive_keys_produces_two_distinct_32_byte_keys() -> None:
+def test_derive_keys_distinct_and_hidden_from_repr() -> None:
     dek = generate_dek()
     keys = derive_keys(dek)
-
-    assert isinstance(keys, DerivedKeys)
     assert len(keys.enc_key) == 32
     assert len(keys.token_hmac_key) == 32
     assert keys.enc_key != keys.token_hmac_key
+    assert keys.enc_key.hex() not in repr(keys)
+    assert keys.token_hmac_key.hex() not in repr(keys)
 
 
-def test_derive_keys_is_deterministic() -> None:
-    dek = generate_dek()
-    keys1 = derive_keys(dek)
-    keys2 = derive_keys(dek)
-    assert keys1.enc_key == keys2.enc_key
-    assert keys1.token_hmac_key == keys2.token_hmac_key
+def test_local_key_provider_hides_master_key_from_repr(monkeypatch: pytest.MonkeyPatch) -> None:
+    import base64
+
+    raw_master = os.urandom(32)
+    monkeypatch.setenv("VAULT_MASTER_KEY", base64.b64encode(raw_master).decode())
+    provider = LocalKeyProvider()
+    assert repr(provider) == "LocalKeyProvider(<redacted>)"
+    assert raw_master.hex() not in repr(provider)
 
 
-def test_encrypt_decrypt_roundtrip() -> None:
+def test_encrypt_decrypt_roundtrip_and_length_validation() -> None:
     dek = generate_dek()
     keys = derive_keys(dek)
     plaintext = b"sensitive PII value"
-    nonce = os.urandom(12)
-    aad = b"session-123:token-456"
+    aad = build_aad("kek-1", "session-123", "<PAN_0123456789>")
 
-    ciphertext = encrypt(keys.enc_key, plaintext, nonce, aad)
-    decrypted = decrypt(keys.enc_key, ciphertext, nonce, aad)
+    nonce, ciphertext = encrypt(keys.enc_key, plaintext, aad)
+    assert len(nonce) == 12
+    assert ciphertext != plaintext
+    assert decrypt(keys.enc_key, ciphertext, nonce, aad) == plaintext
 
-    assert decrypted == plaintext
-
-
-def test_encrypt_decrypt_wrong_nonce_fails() -> None:
-    dek = generate_dek()
-    keys = derive_keys(dek)
-    plaintext = b"test"
-    nonce1 = os.urandom(12)
-    nonce2 = os.urandom(12)
-    aad = b"aad"
-
-    ciphertext = encrypt(keys.enc_key, plaintext, nonce1, aad)
-    with pytest.raises(InvalidTag):
-        decrypt(keys.enc_key, ciphertext, nonce2, aad)
+    with pytest.raises(ValueError):
+        encrypt(b"short-key", plaintext, aad)
+    with pytest.raises(ValueError):
+        decrypt(b"short-key", ciphertext, nonce, aad)
+    with pytest.raises(ValueError):
+        decrypt(keys.enc_key, ciphertext, b"bad-nonce", aad)
 
 
-def test_encrypt_decrypt_wrong_aad_fails() -> None:
-    dek = generate_dek()
-    keys = derive_keys(dek)
-    plaintext = b"test"
-    nonce = os.urandom(12)
-    aad1 = b"aad1"
-    aad2 = b"aad2"
-
-    ciphertext = encrypt(keys.enc_key, plaintext, nonce, aad1)
-    with pytest.raises(InvalidTag):
-        decrypt(keys.enc_key, ciphertext, nonce, aad2)
-
-
-def test_encrypt_decrypt_wrong_key_fails() -> None:
+def test_encrypt_decrypt_wrong_nonce_aad_or_key_fails() -> None:
     dek1 = generate_dek()
     dek2 = generate_dek()
     keys1 = derive_keys(dek1)
     keys2 = derive_keys(dek2)
     plaintext = b"test"
-    nonce = os.urandom(12)
-    aad = b"aad"
+    aad1 = build_aad("kek-1", "s1", "t1")
+    aad2 = build_aad("kek-1", "s1", "t2")
 
-    ciphertext = encrypt(keys1.enc_key, plaintext, nonce, aad)
+    nonce, ciphertext = encrypt(keys1.enc_key, plaintext, aad1)
+
     with pytest.raises(InvalidTag):
-        decrypt(keys2.enc_key, ciphertext, nonce, aad)
+        decrypt(keys1.enc_key, ciphertext, os.urandom(12), aad1)
+    with pytest.raises(InvalidTag):
+        decrypt(keys1.enc_key, ciphertext, nonce, aad2)
+    with pytest.raises(InvalidTag):
+        decrypt(keys2.enc_key, ciphertext, nonce, aad1)
 
 
-def test_hmac_token_deterministic() -> None:
-    key = os.urandom(32)
-    token = "<AADHAAR_abc123>"
-    hmac1 = hmac_token(key, token)
-    hmac2 = hmac_token(key, token)
-    assert hmac1 == hmac2
+def test_hmac_token_and_vault_entry_without_aad() -> None:
+    dek = generate_dek()
+    keys = derive_keys(dek)
+    mac = hmac_token(keys.token_hmac_key, "<PAN_0123456789>")
+    assert len(mac) == 64
 
-
-def test_hmac_token_different_keys_different_output() -> None:
-    key1 = os.urandom(32)
-    key2 = os.urandom(32)
-    token = "<AADHAAR_abc123>"
-    assert hmac_token(key1, token) != hmac_token(key2, token)
-
-
-def test_vault_entry_serialization() -> None:
     entry = VaultEntry(
-        token="<AADHAAR_abc123>",
+        token="<AADHAAR_0123456789>",
         nonce="nonce_b64",
         ciphertext="cipher_b64",
-        aad="aad_b64",
         wrapped_dek_ref="kek-1",
         created_at=1234567890.0,
         ttl_seconds=3600,
     )
-    json_str = entry.to_json()
-    parsed = VaultEntry.from_json(json_str)
-
-    assert parsed.token == entry.token
-    assert parsed.nonce == entry.nonce
-    assert parsed.ciphertext == entry.ciphertext
-    assert parsed.aad == entry.aad
-    assert parsed.wrapped_dek_ref == entry.wrapped_dek_ref
-    assert parsed.created_at == entry.created_at
-    assert parsed.ttl_seconds == entry.ttl_seconds
+    serialized = entry.to_json()
+    assert "aad" not in serialized
+    assert VaultEntry.from_json(serialized) == entry

@@ -75,6 +75,7 @@ def test_ttl_expiration(vault: RedisVault, redis_client: fakeredis.FakeRedis) ->
     assert vault.resolve("session-1", "token-1") == "value"
 
     import time
+
     time.sleep(1.1)
 
     assert vault.resolve("session-1", "token-1") is None

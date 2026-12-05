@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import base64
 import os
 from unittest.mock import MagicMock
@@ -7,130 +5,110 @@ from unittest.mock import MagicMock
 import fakeredis
 import pytest
 
+from app.vault.base import InMemoryVault, RotatableVault
 from app.vault.keys import LocalKeyProvider
 from app.vault.redis_vault import RedisVault
-from app.vault.service import ALLOWED_ROLES, NoOpAuditSink, VaultService
+from app.vault.service import VaultService
 
 
 @pytest.fixture
-def redis_client() -> fakeredis.FakeRedis:
-    return fakeredis.FakeRedis(decode_responses=True)
+def service(monkeypatch: pytest.MonkeyPatch) -> VaultService:
+    monkeypatch.setenv("VAULT_MASTER_KEY", base64.b64encode(os.urandom(32)).decode())
+    client = fakeredis.FakeRedis(decode_responses=True)
+    vault = RedisVault(client, LocalKeyProvider())
+    return VaultService(vault)
 
 
-@pytest.fixture
-def key_provider() -> LocalKeyProvider:
-    master = base64.b64encode(os.urandom(32)).decode()
-    os.environ["VAULT_MASTER_KEY"] = master
-    return LocalKeyProvider()
+def test_tokenize_and_detokenize_per_session_dek_hmac(service: VaultService) -> None:
+    tok1 = service.tokenize("session-1", "secret-value", "pii-processor", entity_type="PAN")
+    tok2 = service.tokenize("session-2", "secret-value", "pii-processor", entity_type="PAN")
+
+    assert tok1.startswith("<PAN_") and tok1.endswith(">")
+    # At least 10 hex chars inside <PAN_xxxxxxxxxx>
+    hex_part = tok1[len("<PAN_") : -1]
+    assert len(hex_part) >= 10
+    # Different sessions derive different DEKs -> different HMAC keys -> different tokens
+    assert tok1 != tok2
+
+    assert service.detokenize("session-1", tok1, "pii-processor") == "secret-value"
+    assert service.detokenize("session-1", "<PAN_0000000000>", "pii-processor") is None
 
 
-@pytest.fixture
-def vault(redis_client: fakeredis.FakeRedis, key_provider: LocalKeyProvider) -> RedisVault:
-    return RedisVault(redis_client, key_provider, default_ttl_seconds=60)
+def test_per_action_rbac_permissions(service: VaultService) -> None:
+    token = service.tokenize("session-1", "val", "tokenize-service")
+    # tokenize-service cannot detokenize, delete_session, or rotate_kek
+    with pytest.raises(PermissionError):
+        service.detokenize("session-1", token, "tokenize-service")
+    with pytest.raises(PermissionError):
+        service.delete_session("session-1", "tokenize-service")
+    with pytest.raises(PermissionError):
+        service.rotate_kek("kek-2", "tokenize-service")
+
+    # pii-processor cannot delete_session or rotate_kek (admin-only)
+    with pytest.raises(PermissionError):
+        service.delete_session("session-1", "pii-processor")
+    with pytest.raises(PermissionError):
+        service.rotate_kek("kek-2", "pii-processor")
+
+    # admin can do all operations
+    assert isinstance(service._vault, RotatableVault)
+    assert service.rotate_kek("kek-2", "admin") == 1
+    assert service.detokenize("session-1", token, "admin") == "val"
+    service.delete_session("session-1", "admin")
+    assert service.detokenize("session-1", token, "admin") is None
 
 
-@pytest.fixture
-def service(vault: RedisVault) -> VaultService:
-    session_secret = os.urandom(32)
-    return VaultService(vault, session_secret, audit_sink=NoOpAuditSink())
+def test_non_rotatable_vault_raises_not_implemented() -> None:
+    mem_service = VaultService(InMemoryVault())
+    with pytest.raises(NotImplementedError):
+        mem_service.rotate_kek("kek-2", "admin")
 
 
-def test_tokenize_returns_token(service: VaultService) -> None:
-    token = service.tokenize("session-1", "secret-value", "pii-processor")
-    assert token.startswith("<")
-    assert token.endswith(">")
-
-
-def test_detokenize_returns_original_value(service: VaultService) -> None:
-    token = service.tokenize("session-1", "secret-value", "pii-processor")
-    value = service.detokenize("session-1", token, "pii-processor")
-    assert value == "secret-value"
-
-
-def test_detokenize_missing_token_returns_none(service: VaultService) -> None:
-    value = service.detokenize("session-1", "<INVALID_token>", "pii-processor")
-    assert value is None
-
-
-def test_unauthorized_role_tokenize_raises(service: VaultService) -> None:
-    with pytest.raises(PermissionError, match="not authorized for tokenize"):
-        service.tokenize("session-1", "value", "unauthorized-role")
-
-
-def test_unauthorized_role_detokenize_raises(service: VaultService) -> None:
-    with pytest.raises(PermissionError, match="not authorized for detokenize"):
-        service.detokenize("session-1", "token", "unauthorized-role")
-
-
-def test_unauthorized_role_delete_session_raises(service: VaultService) -> None:
-    with pytest.raises(PermissionError, match="not authorized for delete_session"):
-        service.delete_session("session-1", "unauthorized-role")
-
-
-def test_allowed_roles_can_tokenize(service: VaultService) -> None:
-    for role in ALLOWED_ROLES:
-        token = service.tokenize(f"session-{role}", "value", role)
-        assert token.startswith("<")
-
-
-def test_allowed_roles_can_detokenize(service: VaultService) -> None:
-    for role in ALLOWED_ROLES:
-        token = service.tokenize(f"session-{role}-2", "value", role)
-        value = service.detokenize(f"session-{role}-2", token, role)
-        assert value == "value"
-
-
-def test_delete_session_removes_all_tokens(service: VaultService) -> None:
-    token1 = service.tokenize("session-1", "value-1", "pii-processor")
-    token2 = service.tokenize("session-1", "value-2", "pii-processor")
-
-    service.delete_session("session-1", "pii-processor")
-
-    assert service.detokenize("session-1", token1, "pii-processor") is None
-    assert service.detokenize("session-1", token2, "pii-processor") is None
-
-
-def test_audit_sink_called_on_success(service: VaultService) -> None:
-    calls: list[tuple[str, str, str, str, bool]] = []
+def test_audit_sink_receives_no_token_and_fails_closed_on_detokenize() -> None:
+    calls: list[tuple[str, str, str, bool]] = []
 
     class TrackingAuditSink:
-        def log(self, event: str, session_id: str, token: str, role: str, success: bool) -> None:
-            calls.append((event, session_id, token, role, success))
+        def log(self, event: str, session_id: str, role: str, success: bool) -> None:
+            calls.append((event, session_id, role, success))
 
-    sink = TrackingAuditSink()
-    session_secret = os.urandom(32)
-    vault = service._vault
-    tracked_service = VaultService(vault, session_secret, audit_sink=sink)
+    vault = InMemoryVault()
+    tracked = VaultService(vault, audit_sink=TrackingAuditSink())
+    token = tracked.tokenize("session-1", "sensitive-val", "pii-processor")
+    assert tracked.detokenize("session-1", token, "pii-processor") == "sensitive-val"
+    assert calls == [
+        ("tokenize", "session-1", "pii-processor", True),
+        ("detokenize", "session-1", "pii-processor", True),
+    ]
 
-    token = tracked_service.tokenize("session-1", "value", "pii-processor")
-    tracked_service.detokenize("session-1", token, "pii-processor")
-    tracked_service.delete_session("session-1", "pii-processor")
-
-    assert len(calls) == 3
-    assert calls[0] == ("tokenize", "session-1", token, "pii-processor", True)
-    assert calls[1][0] == "detokenize"
-    assert calls[1][4] is True
-    assert calls[2] == ("delete_session", "session-1", "", "pii-processor", True)
+    # If audit sink fails during detokenize, fail closed (do not release value)
+    failing_sink = MagicMock()
+    failing_sink.log.side_effect = RuntimeError("Audit DB down")
+    failing_service = VaultService(vault, audit_sink=failing_sink)
+    with pytest.raises(RuntimeError, match="Audit DB down"):
+        failing_service.detokenize("session-1", token, "pii-processor")
 
 
-def test_audit_sink_called_on_failure(service: VaultService) -> None:
-    calls: list[tuple[str, str, str, str, bool]] = []
+def test_token_collision_handling_and_5000_value_uniqueness() -> None:
+    vault = InMemoryVault()
+    service = VaultService(vault)
 
-    class TrackingAuditSink:
-        def log(self, event: str, session_id: str, token: str, role: str, success: bool) -> None:
-            calls.append((event, session_id, token, role, success))
+    # Simulate a hash collision by pre-populating the exact base token with a different value
+    from app.policy.engine import make_hmac_token
 
-    # Create a mock vault that raises on store
-    mock_vault = MagicMock()
-    mock_vault.store.side_effect = ConnectionError("Redis unavailable")
+    hmac_key = vault.get_token_hmac_key("sess-col")
+    base = make_hmac_token("PAN", "NEW_VALUE", hmac_key, hex_chars=10)
+    vault.store("sess-col", base, "OTHER_VALUE")
 
-    sink = TrackingAuditSink()
-    session_secret = os.urandom(32)
-    tracked_service = VaultService(mock_vault, session_secret, audit_sink=sink)
+    disambiguated = service.tokenize("sess-col", "NEW_VALUE", "pii-processor", entity_type="PAN")
+    assert disambiguated != base
+    assert disambiguated.startswith(base[:-1] + "_")
+    assert service.detokenize("sess-col", disambiguated, "pii-processor") == "NEW_VALUE"
+    assert service.detokenize("sess-col", base, "pii-processor") == "OTHER_VALUE"
 
-    with pytest.raises(ConnectionError):
-        tracked_service.tokenize("session-1", "value", "pii-processor")
-
-    assert len(calls) == 1
-    assert calls[0][0] == "tokenize"
-    assert calls[0][4] is False
+    # 5,000-value uniqueness test
+    tokens: set[str] = set()
+    for idx in range(5000):
+        tok = service.tokenize("sess-5k", f"synthetic-val-{idx}", "pii-processor", entity_type="ID")
+        assert tok not in tokens
+        tokens.add(tok)
+    assert len(tokens) == 5000
