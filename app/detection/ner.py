@@ -66,7 +66,7 @@ class RawNerSpan:
 @lru_cache(maxsize=8)
 def _load_spacy_model(model_name: str) -> Any:
     try:
-        import spacy  # type: ignore[import-not-found]
+        import spacy
     except ImportError as exc:
         raise ImportError(
             "spaCy is not installed. Install optional NER dependencies with: "
@@ -78,13 +78,13 @@ def _load_spacy_model(model_name: str) -> Any:
 @lru_cache(maxsize=8)
 def _load_hf_pipeline(model_name: str) -> Any:
     try:
-        from transformers import pipeline  # type: ignore[import-not-found]
+        from transformers import pipeline
     except ImportError as exc:
         raise ImportError(
             "transformers is not installed. Install optional NER dependencies with: "
             "pip install -e '.[ner]'"
         ) from exc
-    return pipeline("ner", model=model_name, aggregation_strategy="simple")
+    return pipeline("ner", model=model_name, aggregation_strategy="simple")  # type: ignore[call-overload]
 
 
 def _predict_spacy(model_name: str, text: str) -> list[RawNerSpan]:

@@ -21,11 +21,18 @@ dev = [
     "pre-commit>=4.0",
     "faker>=33.0",
     "types-PyYAML>=6.0",
+    "cryptography>=42.0",
+    "redis>=5.0",
+    "fakeredis>=2.20",
 ]
 ner = [
     "spacy>=3.7",
     "transformers>=4.44",
     "torch>=2.4",
+]
+vault = [
+    "cryptography>=42.0",
+    "redis>=5.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -43,6 +50,10 @@ python_version = "3.12"
 strict = true
 explicit_package_bases = true
 files = ["app", "data", "eval", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["fakeredis", "fakeredis.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
