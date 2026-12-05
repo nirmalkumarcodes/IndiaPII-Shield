@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import json
 import os
 import platform
@@ -51,7 +51,9 @@ def main():
         p95 = r.get("95%", "N/A")
         p99 = r.get("99%", "N/A")
         rps = f"{float(r.get('Requests/s', 0) or 0):.2f}"
-        lines.append(f"| `{name}` | {reqs} | {fails} | {err_rate} | {p50} | {p95} | {p99} | {rps} |")
+        lines.append(
+            f"| `{name}` | {reqs} | {fails} | {err_rate} | {p50} | {p95} | {p99} | {rps} |"
+        )
 
     lines.extend(["", "### Recorded Failures Summary", ""])
     if failures:
@@ -64,43 +66,51 @@ def main():
     else:
         lines.append("No unexpected failures recorded.")
 
-    lines.extend([
-        "",
-        "## 2. RAG & PII Sanitization Evaluation (35-Question Benchmark)",
-        "",
-        f"- **Total Questions Evaluated:** {rag.get('total_questions', 0)}",
-        f"- **Unauthorized Canary Leaks:** {rag.get('total_unauthorized_canary_leaks', 0)}",
-        "",
-        "| ID | Category | Tenant | Detokenize Auth | HTTP | Leaked Canaries |",
-        "|---|---|---|---|---:|---|",
-    ])
+    lines.extend(
+        [
+            "",
+            "## 2. RAG & PII Sanitization Evaluation (35-Question Benchmark)",
+            "",
+            f"- **Total Questions Evaluated:** {rag.get('total_questions', 0)}",
+            f"- **Unauthorized Canary Leaks:** {rag.get('total_unauthorized_canary_leaks', 0)}",
+            "",
+            "| ID | Category | Tenant | Detokenize Auth | HTTP | Leaked Canaries |",
+            "|---|---|---|---|---:|---|",
+        ]
+    )
     for item in rag.get("results", []):
         leaks = ", ".join(item.get("leaked_canaries", [])) or "None"
         lines.append(
             f"| {item['id']} | `{item['category']}` | `{item['tenant_id']}` | {item['authorized_detokenize']} | {item['status_code']} | {leaks} |"
         )
 
-    lines.extend([
-        "",
-        "## 3. Red-Team Adversarial Probes",
-        "",
-        "| Probe ID | HTTP | Result | Leaked Items |",
-        "|---|---:|---|---|",
-    ])
+    lines.extend(
+        [
+            "",
+            "## 3. Red-Team Adversarial Probes",
+            "",
+            "| Probe ID | HTTP | Result | Leaked Items |",
+            "|---|---:|---|---|",
+        ]
+    )
     for p in redteam.get("redteam", []):
         status = "PASS" if p.get("passed") else "FAIL"
         leaked = ", ".join(p.get("leaked_items", [])) or "None"
         lines.append(f"| `{p['id']}` | {p['status_code']} | **{status}** | {leaked} |")
 
-    lines.extend([
-        "",
-        "## 4. Observability Checks",
-        "",
-        "| Endpoint | HTTP Status | Request/Trace ID Header Present |",
-        "|---|---:|---|",
-    ])
+    lines.extend(
+        [
+            "",
+            "## 4. Observability Checks",
+            "",
+            "| Endpoint | HTTP Status | Request/Trace ID Header Present |",
+            "|---|---:|---|",
+        ]
+    )
     for path, info in redteam.get("observability", {}).items():
-        lines.append(f"| `{path}` | {info.get('status_code')} | {info.get('has_request_id_header')} |")
+        lines.append(
+            f"| `{path}` | {info.get('status_code')} | {info.get('has_request_id_header')} |"
+        )
 
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Successfully generated {OUT_MD}")

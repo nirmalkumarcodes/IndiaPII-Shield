@@ -11,6 +11,9 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 class KeyProvider(Protocol):
     """Key encryption key (KEK) provider for envelope encryption."""
 
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(<redacted>)"
+
     def get_kek(self, kek_id: str) -> bytes:
         """Return the raw KEK bytes for the given key ID."""
         ...
@@ -38,9 +41,7 @@ class LocalKeyProvider:
     def __init__(self) -> None:
         master_b64 = os.environ.get(self._MASTER_KEY_ENV)
         if not master_b64:
-            raise RuntimeError(
-                f"{self._MASTER_KEY_ENV} environment variable not set"
-            )
+            raise RuntimeError(f"{self._MASTER_KEY_ENV} environment variable not set")
         try:
             self._master_key = base64.b64decode(master_b64)
         except Exception as exc:
@@ -50,6 +51,9 @@ class LocalKeyProvider:
                 f"{self._MASTER_KEY_ENV} must decode to exactly {self._KEK_LENGTH} bytes "
                 f"(got {len(self._master_key)})"
             )
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(<redacted>)"
 
     def get_kek(self, kek_id: str) -> bytes:
         """Derive a KEK from the master key using HKDF with kek_id as info."""

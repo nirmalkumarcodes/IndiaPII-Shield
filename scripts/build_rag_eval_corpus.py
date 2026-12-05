@@ -46,8 +46,7 @@ def build_corpus():
     )
     # Place PII right across the 500-character mark
     boundary_para = (
-        filler
-        + "Incident Commander and On-Call Lead Priya Nair (Employee ID: 999-01-4821, "
+        filler + "Incident Commander and On-Call Lead Priya Nair (Employee ID: 999-01-4821, "
         "Email: priya.nair@alpha-corp.example, Internal Host IP: 10.244.88.19) led the "
         "remediation bridge."
     )

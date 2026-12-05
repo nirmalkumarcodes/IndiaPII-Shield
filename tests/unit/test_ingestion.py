@@ -9,6 +9,7 @@ from docx import Document as DocxDocument
 from fastapi.testclient import TestClient
 from PIL import Image
 
+from app.api.auth import ApiKeyStore
 from app.api.main import create_app
 from app.ingestion.chunker import sanitize_and_chunk
 from app.ingestion.embeddings import HashEmbedder
@@ -110,17 +111,24 @@ def test_per_tenant_vector_isolation_and_zero_pii_metadata() -> None:
 
 
 def test_documents_and_query_api_endpoints() -> None:
-    app = create_app()
+    hmac_key = b"test-audit-key-32-bytes-long-ok!"
+    key_store = ApiKeyStore(hmac_key)
+    key_store.register_key(
+        "tenant-api-key",
+        tenant_id="t-api",
+        permissions=frozenset({"documents", "query"}),
+    )
+    app = create_app(audit_hmac_key=hmac_key, api_key_store=key_store)
     client = TestClient(app)
+    headers = {"X-API-Key": "tenant-api-key"}
 
     raw_pan = "ABCPK0000F"
     payload = {
-        "tenant_id": "t-api",
         "idempotency_key": "req-1",
         "filename": "kyc.txt",
         "content_b64": base64.b64encode(f"Customer PAN {raw_pan}".encode()).decode(),
     }
-    resp1 = client.post("/v1/documents", json=payload)
+    resp1 = client.post("/v1/documents", json=payload, headers=headers)
     assert resp1.status_code == 200
     body1 = resp1.json()
     assert body1["created"] is True
@@ -128,18 +136,19 @@ def test_documents_and_query_api_endpoints() -> None:
     assert body1["entity_counts"] == {"PAN": 1}
 
     # Idempotent replay returns same doc_id without re-creating
-    resp2 = client.post("/v1/documents", json=payload)
+    resp2 = client.post("/v1/documents", json=payload, headers=headers)
     assert resp2.status_code == 200
     assert resp2.json()["created"] is False
     assert resp2.json()["doc_id"] == body1["doc_id"]
 
-    status_resp = client.get(f"/v1/documents/{body1['doc_id']}")
+    status_resp = client.get(f"/v1/documents/{body1['doc_id']}", headers=headers)
     assert status_resp.status_code == 200
     assert status_resp.json()["chunk_count"] >= 1
 
     query_resp = client.post(
         "/v1/query",
-        json={"tenant_id": "t-api", "query": f"Find PAN {raw_pan}", "limit": 3},
+        json={"query": f"Find PAN {raw_pan}", "limit": 3},
+        headers=headers,
     )
     assert query_resp.status_code == 200
     qbody = query_resp.json()

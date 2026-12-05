@@ -91,7 +91,6 @@ def test_hmac_token_and_vault_entry_without_aad() -> None:
         token="<AADHAAR_0123456789>",
         nonce="nonce_b64",
         ciphertext="cipher_b64",
-        wrapped_dek_ref="kek-1",
         created_at=1234567890.0,
         ttl_seconds=3600,
     )

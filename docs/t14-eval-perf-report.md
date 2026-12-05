@@ -1,6 +1,6 @@
 # T14: Performance, RAG Evaluation, Red Team & Observability Report
 
-- **Generated (UTC):** 2026-12-05 17:08:36 UTC
+- **Generated (UTC):** 2026-12-05 18:46:56 UTC
 - **OS / Architecture:** Windows 11 (AMD64)
 - **CPU / Logical Cores:** Intel64 Family 6 Model 154 Stepping 4, GenuineIntel (12 logical cores)
 - **Load Profile:** Locust headless, 50 concurrent users (`-u 50`), ramp-up `5/s` (`-r 5`), duration `2m` (`-t 2m`), post-15s warm-up

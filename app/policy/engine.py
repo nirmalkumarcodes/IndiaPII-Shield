@@ -43,6 +43,7 @@ def apply_policy(
     policy: PolicyConfig,
     *,
     session_id: str = "default",
+    tenant_id: str = "default",
     session_secret: bytes = b"",
     vault: Vault | None = None,
 ) -> PolicyResult:
@@ -86,7 +87,7 @@ def apply_policy(
         elif rule.action == "tokenize":
             replacement = make_hmac_token(cand.entity_type, raw_value, session_secret)
             if vault is not None:
-                vault.store(session_id, replacement, raw_value)
+                vault.store(session_id, replacement, raw_value, tenant_id=tenant_id)
             tokens_created += 1
         else:
             raise ValueError(f"Unsupported policy action: {rule.action}")

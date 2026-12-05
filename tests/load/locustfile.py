@@ -65,9 +65,7 @@ class PrivacyProxyLoadUser(HttpUser):
             "Annual stipend is $1,450. Payroll Admin: Aarav Sharma (aarav.sharma@alpha-corp.example)."
         ).encode("utf-8")
 
-        files = {
-            "file": (f"load_test_{unique_id}.txt", io.BytesIO(content), "text/plain")
-        }
+        files = {"file": (f"load_test_{unique_id}.txt", io.BytesIO(content), "text/plain")}
         data = {"tenant_id": self.tenant_id}
 
         # Accept 200/202 (queued) or 429 (expected backpressure when ARQ queue is full)
@@ -83,4 +81,3 @@ class PrivacyProxyLoadUser(HttpUser):
                 response.success()
             else:
                 response.failure(f"Unexpected status {response.status_code}: {response.text}")
-                
