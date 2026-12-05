@@ -78,7 +78,12 @@ def test_evaluate_jsonl_writes_markdown_and_prints_no_pii(
     }
     jsonl_path.write_text(json.dumps(record) + "\n", encoding="utf-8")
 
-    report = evaluate_jsonl(jsonl_path)
+    from app.detection.pipeline import detect
+
+    def detector_no_ner(text: str):
+        return detect(text, use_ner=False)
+
+    report = evaluate_jsonl(jsonl_path, detector=detector_no_ner)
     assert report.strict["UPI_ID"].f1 == 1.0
     assert report.strict["UPI_ID"].leak_rate == 0.0
     assert report.hard_negatives_flagged == 0

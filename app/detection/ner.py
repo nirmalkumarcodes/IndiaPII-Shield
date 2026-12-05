@@ -11,6 +11,38 @@ from app.detection.recognizers._base import has_context_keyword
 
 BackendType = Literal["spacy", "transformers"]
 
+_PERSON_LABEL_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "AADHAAR",
+        "AADHAR",
+        "ACCOUNT",
+        "ACCT",
+        "ADDRESS",
+        "CALLBACK",
+        "CARD",
+        "DOB",
+        "E-MAIL",
+        "EMAIL",
+        "GSTIN",
+        "ID",
+        "IFSC",
+        "MOBILE",
+        "NAME",
+        "ORDER",
+        "PAN",
+        "PASSPORT",
+        "PHONE",
+        "PIN",
+        "PINCODE",
+        "REF",
+        "REFERENCE",
+        "UPI",
+        "VEHICLE",
+        "VID",
+        "VOTER",
+    }
+)
+
 _LABEL_MAP: dict[str, str] = {
     "PER": "PERSON",
     "PERSON": "PERSON",
@@ -124,6 +156,9 @@ class NerRecognizer:
             if mapped == "ORG" and not self.include_org:
                 continue
             if span.start < 0 or span.end <= span.start or span.end > len(text):
+                continue
+            surface = text[span.start : span.end].strip().upper()
+            if mapped == "PERSON" and surface in _PERSON_LABEL_STOPWORDS:
                 continue
 
             if mapped == "ORG":
