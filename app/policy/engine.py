@@ -4,10 +4,13 @@ import hashlib
 import hmac
 from collections import Counter
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
 from app.detection.models import Candidate
 from app.policy.models import EntityPolicy, PolicyBlockedError, PolicyConfig, PolicyResult
-from app.vault.base import Vault
+
+if TYPE_CHECKING:
+    from app.vault.base import Vault
 
 
 def make_hmac_token(

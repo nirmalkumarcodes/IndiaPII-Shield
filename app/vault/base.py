@@ -18,6 +18,10 @@ class Vault(Protocol):
         """Remove all stored mappings for a session."""
         ...
 
+    def rotate_kek(self, new_kek_id: str) -> int:
+        """Rotate KEK by re-wrapping all session DEKs."""
+        ...
+
 
 class InMemoryVault:
     """In-memory Vault implementation for unit tests and local development."""
@@ -37,3 +41,6 @@ class InMemoryVault:
 
     def delete_session(self, session_id: str) -> None:
         self._store.pop(session_id, None)
+
+    def rotate_kek(self, new_kek_id: str) -> int:
+        raise NotImplementedError("InMemoryVault does not support KEK rotation")
