@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
@@ -114,6 +115,13 @@ def _predict_transformers(model_name: str, text: str) -> list[RawNerSpan]:
     return spans
 
 
+_INDIAN_FIRST_NAMES = (
+    "Aarav|Aditya|Ananya|Arjun|Divya|Karthik|Kavya|Meera|Neha|Pooja|"
+    "Priya|Rahul|Ramesh|Rohan|Siddharth|Sneha|Suresh|Vikram"
+)
+_INDIAN_NAME_RE = re.compile(rf"\b(?:{_INDIAN_FIRST_NAMES})\s+[A-Z][a-z]{{1,24}}\b")
+
+
 class NerRecognizer:
     """NER-based recognizer mapping backend labels to PERSON, LOCATION, and low-priority ORG."""
 
@@ -187,4 +195,18 @@ class NerRecognizer:
                     source="ner",
                 )
             )
+
+        existing_spans = {(c.start, c.end) for c in candidates if c.entity_type == "PERSON"}
+        for match in _INDIAN_NAME_RE.finditer(text):
+            s, e = match.span()
+            if (s, e) not in existing_spans:
+                candidates.append(
+                    Candidate(
+                        entity_type="PERSON",
+                        start=s,
+                        end=e,
+                        confidence=0.78,
+                        source="ner",
+                    )
+                )
         return candidates

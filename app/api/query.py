@@ -52,7 +52,7 @@ def query_documents(
     policy: PolicyConfig = request.app.state.policy
     vault: Vault = request.app.state.vault
 
-    candidates = detect(payload.query, use_ner=False)
+    candidates = detect(payload.query, use_ner=True)
     session_id = f"{auth.tenant_id}:query"
     session_secret = vault.get_token_hmac_key(session_id, tenant_id=auth.tenant_id)
     policy_res = apply_policy(

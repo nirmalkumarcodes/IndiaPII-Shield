@@ -1,5 +1,1 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-POST,03_proxy_mock_provider,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",283,2026-12-05T16:56:46Z,2026-12-05T16:58:40Z
-POST,01_short_text_sanitize,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",527,2026-12-05T16:56:45Z,2026-12-05T16:58:40Z
-POST,02_one_page_sanitize,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",361,2026-12-05T16:56:45Z,2026-12-05T16:58:40Z
-POST,04_ingestion_throughput,CatchResponseError('Unexpected status 0: '),127,2026-12-05T16:56:45Z,2026-12-05T16:58:40Z

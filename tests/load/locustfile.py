@@ -1,6 +1,11 @@
-import io
+import base64
+import os
 import uuid
-from locust import HttpUser, task, between, tag
+
+from locust import HttpUser, between, tag, task
+
+ALPHA_API_KEY = os.environ.get("ALPHA_API_KEY", "alpha-test-key")
+AUTH_HEADERS = {"Authorization": f"Bearer {ALPHA_API_KEY}"}
 
 SHORT_TEXT = (
     "Please send the invoice to Aarav Sharma at aarav.sharma@alpha-corp.example "
@@ -19,61 +24,62 @@ ONE_PAGE_TEXT = (
 
 class PrivacyProxyLoadUser(HttpUser):
     wait_time = between(0.1, 0.5)
-    tenant_id = "tenant_alpha"
 
     @tag("short_sanitize")
     @task(4)
-    def test_short_text_sanitize(self):
+    def test_short_text_sanitize(self) -> None:
         self.client.post(
             "/v1/sanitize",
-            json={"text": SHORT_TEXT, "tenant_id": self.tenant_id},
-            headers={"X-Tenant-ID": self.tenant_id},
+            json={"text": SHORT_TEXT},
+            headers=AUTH_HEADERS,
             name="01_short_text_sanitize",
         )
 
     @tag("page_sanitize")
     @task(3)
-    def test_one_page_sanitize(self):
+    def test_one_page_sanitize(self) -> None:
         self.client.post(
             "/v1/sanitize",
-            json={"text": ONE_PAGE_TEXT, "tenant_id": self.tenant_id},
-            headers={"X-Tenant-ID": self.tenant_id},
+            json={"text": ONE_PAGE_TEXT},
+            headers=AUTH_HEADERS,
             name="02_one_page_sanitize",
         )
 
     @tag("proxy_mock")
     @task(2)
-    def test_proxy_with_mock_provider(self):
+    def test_proxy_with_mock_provider(self) -> None:
         self.client.post(
-            "/v1/query",
+            "/v1/chat/completions",
             json={
-                "question": "What is the annual remote-work stipend for employees?",
-                "tenant_id": self.tenant_id,
-                "authorized_detokenize": False,
+                "model": "mock-gpt",
+                "messages": [{"role": "user", "content": SHORT_TEXT}],
             },
-            headers={"X-Tenant-ID": self.tenant_id},
+            headers=AUTH_HEADERS,
             name="03_proxy_mock_provider",
         )
 
     @tag("ingestion")
     @task(1)
-    def test_ingestion_throughput(self):
+    def test_ingestion_throughput(self) -> None:
         # Unique content per request avoids HMAC idempotency deduplication during throughput test
         unique_id = uuid.uuid4().hex
         content = (
             f"Synthetic Policy Document {unique_id}\n"
-            "Annual stipend is $1,450. Payroll Admin: Aarav Sharma (aarav.sharma@alpha-corp.example)."
-        ).encode("utf-8")
+            "Annual stipend is $1,450. Payroll Admin: Aarav Sharma "
+            "(aarav.sharma@alpha-corp.example)."
+        ).encode()
 
-        files = {"file": (f"load_test_{unique_id}.txt", io.BytesIO(content), "text/plain")}
-        data = {"tenant_id": self.tenant_id}
+        payload = {
+            "idempotency_key": unique_id,
+            "filename": f"load_test_{unique_id}.txt",
+            "content_b64": base64.b64encode(content).decode("ascii"),
+        }
 
         # Accept 200/202 (queued) or 429 (expected backpressure when ARQ queue is full)
         with self.client.post(
             "/v1/documents",
-            files=files,
-            data=data,
-            headers={"X-Tenant-ID": self.tenant_id},
+            json=payload,
+            headers=AUTH_HEADERS,
             name="04_ingestion_throughput",
             catch_response=True,
         ) as response:

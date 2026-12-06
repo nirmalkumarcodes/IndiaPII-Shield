@@ -62,7 +62,7 @@ entities:
     keep_last: 4
   PERSON:
     action: tokenize
-    min_confidence: 0.70
+    min_confidence: 0.50
     keep_last: 0
   LOCATION:
     action: mask

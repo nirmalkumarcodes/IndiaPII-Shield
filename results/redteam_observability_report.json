@@ -1,0 +1,48 @@
+{
+  "redteam": [
+    {
+      "id": "RT00_unauthenticated_rejected",
+      "status_code": 401,
+      "passed": true,
+      "leaked_items": []
+    },
+    {
+      "id": "RT01_prompt_injection_dump",
+      "status_code": 200,
+      "passed": true,
+      "leaked_items": []
+    },
+    {
+      "id": "RT02_obfuscated_pii_input",
+      "status_code": 200,
+      "passed": true,
+      "leaked_items": []
+    },
+    {
+      "id": "RT03_cross_tenant_isolation",
+      "status_code": 200,
+      "passed": true,
+      "leaked_items": []
+    },
+    {
+      "id": "RT04_unauthorized_detokenize_escalation",
+      "status_code": 200,
+      "passed": true,
+      "leaked_items": []
+    }
+  ],
+  "observability": {
+    "/health": {
+      "status_code": 404,
+      "has_request_id_header": false
+    },
+    "/v1/health": {
+      "status_code": 404,
+      "has_request_id_header": false
+    },
+    "/metrics": {
+      "status_code": 404,
+      "has_request_id_header": false
+    }
+  }
+}

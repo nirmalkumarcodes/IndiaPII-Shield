@@ -47,7 +47,7 @@ def sanitize_and_chunk(
     vault: Vault | None = None,
     chunk_size: int = 500,
     overlap: int = 50,
-    use_ner: bool = False,
+    use_ner: bool = True,
 ) -> SanitizedChunks:
     """Sanitize full text *before* chunking so boundary-straddling PII is never missed."""
     candidates = detect(raw_text, use_ner=use_ner)

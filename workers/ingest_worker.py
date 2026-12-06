@@ -39,6 +39,7 @@ def ingest_document_sync(
             session_id=f"{tenant_id}:{doc_id}",
             session_secret=session_secret,
             vault=vault,
+            use_ner=True,
         )
         vectors = embedder.embed(sanitized.chunks) if sanitized.chunks else []
         v_chunks = [

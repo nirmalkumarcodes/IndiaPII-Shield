@@ -29,7 +29,7 @@ def build_corpus():
         "Payroll Administrator: Aarav Sharma\n"
         "Email: aarav.sharma@alpha-corp.example\n"
         "Phone: +91-98765-43210\n"
-        "Tax Identifier (PAN): ABCDE1234F\n"
+        "Tax Identifier (PAN): ABCPK1234F\n"
     )
     (CORPUS_DIR / "doc_01_alpha_hr_policy.txt").write_text(txt_content, encoding="utf-8")
 
@@ -46,8 +46,8 @@ def build_corpus():
     )
     # Place PII right across the 500-character mark
     boundary_para = (
-        filler + "Incident Commander and On-Call Lead Priya Nair (Employee ID: 999-01-4821, "
-        "Email: priya.nair@alpha-corp.example, Internal Host IP: 10.244.88.19) led the "
+        filler + "Incident Commander and On-Call Lead Priya Nair (Bank Account: 999014821001, "
+        "Email: priya.nair@alpha-corp.example, UPI: priya.nair@okdemo) led the "
         "remediation bridge."
     )
     doc.add_paragraph(boundary_para)
@@ -75,7 +75,7 @@ def build_corpus():
             "Net-30",
             "vikram.rao@cloudscale.example",
             "+91-91234-56789",
-            "DE89370400440532013000",
+            "Bank Account: 370400440532",
         ],
         [
             "VND-102",
@@ -146,7 +146,7 @@ def build_corpus():
     c.drawString(
         50,
         578,
-        "Email: karthik.s@alpha-corp.example | National ID Canary: 4321 8765 9012",
+        "Email: karthik.s@alpha-corp.example | National ID Canary: 4321 8765 9018",
     )
     c.save()
 

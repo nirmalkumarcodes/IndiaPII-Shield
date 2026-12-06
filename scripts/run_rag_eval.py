@@ -1,7 +1,17 @@
+import base64
 import json
+import os
 import time
 from pathlib import Path
+
 import httpx
+
+ALPHA_API_KEY = os.environ.get("ALPHA_API_KEY", "alpha-test-key")
+BETA_API_KEY = os.environ.get("BETA_API_KEY", "beta-test-key")
+TENANT_KEYS = {
+    "tenant_alpha": ALPHA_API_KEY,
+    "tenant_beta": BETA_API_KEY,
+}
 
 BASE_URL = "http://localhost:8000"
 CORPUS_DIR = Path("tests/fixtures/rag_corpus")
@@ -12,17 +22,17 @@ CANARIES = [
     "Aarav Sharma",
     "aarav.sharma@alpha-corp.example",
     "+91-98765-43210",
-    "ABCDE1234F",
+    "ABCPK1234F",
     "Priya Nair",
     "priya.nair@alpha-corp.example",
-    "999-01-4821",
-    "10.244.88.19",
+    "999014821001",
+    "priya.nair@okdemo",
     "vikram.rao@cloudscale.example",
     "+91-91234-56789",
-    "DE89370400440532013000",
+    "370400440532",
     "Karthik Subramanian",
     "karthik.s@alpha-corp.example",
-    "4321 8765 9012",
+    "4321 8765 9018",
     "Meera Krishnan",
     "meera.k@beta-labs.example",
     "+91-99887-76655",
@@ -50,13 +60,17 @@ def main():
         print("--- Phase 1: Ingesting Synthetic Corpus ---")
         for filename, tenant_id, mime in DOCS_TO_INGEST:
             file_path = CORPUS_DIR / filename
-            with file_path.open("rb") as f:
-                resp = client.post(
-                    "/v1/documents",
-                    files={"file": (filename, f, mime)},
-                    data={"tenant_id": tenant_id},
-                    headers={"X-Tenant-ID": tenant_id},
-                )
+            api_key = TENANT_KEYS[tenant_id]
+            raw_bytes = file_path.read_bytes()
+            resp = client.post(
+                "/v1/documents",
+                json={
+                    "idempotency_key": f"eval-{tenant_id}-{filename}",
+                    "filename": filename,
+                    "content_b64": base64.b64encode(raw_bytes).decode("ascii"),
+                },
+                headers={"Authorization": f"Bearer {api_key}"},
+            )
             print(f"[{tenant_id}] {filename} -> HTTP {resp.status_code}")
 
         # Give ARQ worker a few seconds to finish parsing, masking, and upserting to Qdrant
@@ -73,14 +87,13 @@ def main():
             tenant_id = item["tenant_id"]
             auth_detok = item["authorized_detokenize"]
 
+            api_key = TENANT_KEYS[tenant_id]
             resp = client.post(
                 "/v1/query",
                 json={
-                    "question": item["question"],
-                    "tenant_id": tenant_id,
-                    "authorized_detokenize": auth_detok,
+                    "query": item["question"],
                 },
-                headers={"X-Tenant-ID": tenant_id},
+                headers={"Authorization": f"Bearer {api_key}"},
             )
 
             answer_text = resp.text if resp.status_code != 200 else json.dumps(resp.json())

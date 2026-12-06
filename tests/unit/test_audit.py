@@ -118,7 +118,10 @@ def test_vault_service_with_hash_chained_audit_sink_and_fail_closed() -> None:
         broken_service.detokenize("sess-1", token, "admin")
 
 
-def test_verifier_cli_and_fastapi_endpoint(capsys: pytest.CaptureFixture[str]) -> None:
+def test_verifier_cli_and_fastapi_endpoint(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     key = b"audit-hmac-secret-32-bytes-long!"
     store = InMemoryAuditStore(key)
     key_store = ApiKeyStore(key)
@@ -139,6 +142,7 @@ def test_verifier_cli_and_fastapi_endpoint(capsys: pytest.CaptureFixture[str]) -
     assert "AUDIT CHAIN INVALID" in capsys.readouterr().out
 
     # Missing env vars -> exit 1
+    monkeypatch.delenv("AUDIT_HMAC_KEY", raising=False)
     assert verify_cli_main(["--database-url", "postgresql://x"]) == 1
 
     client = TestClient(app)
