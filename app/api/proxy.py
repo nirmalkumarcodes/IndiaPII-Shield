@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from app.api.auth import require_permission
 from app.policy.models import PolicyBlockedError, PolicyConfig
@@ -48,7 +49,8 @@ async def chat_completions(
     semaphore: asyncio.Semaphore = request.app.state.proxy_semaphore
 
     try:
-        safe_messages = sanitize_messages(
+        safe_messages = await run_in_threadpool(
+            sanitize_messages,
             payload.messages,
             policy=policy,
             tenant_id=auth.tenant_id,
@@ -77,17 +79,17 @@ async def chat_completions(
                     ):
                         emitted = buf.feed(raw_chunk)
                         if emitted:
-                            safe_out = (
-                                emitted
-                                if payload.detokenize
-                                else sanitize_text_for_proxy(
+                            if payload.detokenize:
+                                safe_out = emitted
+                            else:
+                                safe_out = await run_in_threadpool(
+                                    sanitize_text_for_proxy,
                                     emitted,
                                     policy=policy,
                                     tenant_id=auth.tenant_id,
                                     session_id=payload.session_id,
                                     vault=vault,
                                 )
-                            )
                             sse_obj = {
                                 "object": "chat.completion.chunk",
                                 "model": payload.model,
@@ -130,7 +132,8 @@ async def chat_completions(
     for choice in choices:
         msg = choice.get("message")
         if isinstance(msg, dict) and isinstance(msg.get("content"), str):
-            scanned = sanitize_text_for_proxy(
+            scanned = await run_in_threadpool(
+                sanitize_text_for_proxy,
                 msg["content"],
                 policy=policy,
                 tenant_id=auth.tenant_id,
@@ -138,7 +141,8 @@ async def chat_completions(
                 vault=vault,
             )
             if payload.detokenize:
-                scanned = detokenize_text(
+                scanned = await run_in_threadpool(
+                    detokenize_text,
                     scanned,
                     tenant_id=auth.tenant_id,
                     session_id=payload.session_id,

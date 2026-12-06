@@ -84,3 +84,36 @@ def detect(
                 raise
 
     return resolve_overlaps(raw_candidates)
+
+
+def detect_batch(
+    texts: Sequence[str],
+    *,
+    config: DetectionConfig = DEFAULT_DETECTION_CONFIG,
+    recognizers: Sequence[_NormalizedRecognizer] | None = None,
+    ner_recognizer: NerRecognizer | None = None,
+    use_ner: bool = True,
+) -> list[list[Candidate]]:
+    """Run structured detection + batched NER across multiple texts."""
+    if not texts:
+        return []
+    active = recognizers if recognizers is not None else build_default_recognizers(config)
+    per_text_candidates: list[list[Candidate]] = []
+    for text in texts:
+        norm = normalize(text)
+        cands: list[Candidate] = []
+        for recognizer in active:
+            cands.extend(recognizer.find_normalized(norm))
+        per_text_candidates.append(cands)
+
+    if use_ner:
+        ner = ner_recognizer if ner_recognizer is not None else NerRecognizer(config=config)
+        try:
+            ner_batches = ner.find_batch(texts)
+            for idx, ner_cands in enumerate(ner_batches):
+                per_text_candidates[idx].extend(ner_cands)
+        except ImportError:
+            if ner_recognizer is not None:
+                raise
+
+    return [resolve_overlaps(cands) for cands in per_text_candidates]

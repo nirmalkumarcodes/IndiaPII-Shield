@@ -71,7 +71,7 @@ uvicorn app.api.main:create_app --factory --host 0.0.0.0 --port 8000
 ### Docker Compose
 ```bash
 cp .env.example .env
-# Populate VAULT_MASTER_KEY, AUDIT_HMAC_KEY, and API_KEYS_JSON in .env (never commit .env)
+# Populate REDIS_PASSWORD, POSTGRES_PASSWORD, VAULT_MASTER_KEY, AUDIT_HMAC_KEY, and API_KEYS_JSON in .env (never commit .env)
 docker compose up --build
 ```
-*(In production, replace `API_KEYS_JSON` with a database-backed `ApiKeyStore` and managed KMS `KeyProvider`.)*
+The Compose stack runs `postgres` (with persistent `pgdata` volume), `redis` (password-protected, internal network only), one-shot `migrate` (`alembic upgrade head`), `api` (`127.0.0.1:8000`, healthchecked on `/healthz`), and `worker` (`arq workers.ingest_worker.WorkerSettings`). In production, replace `API_KEYS_JSON` with a database-backed `ApiKeyStore` and managed KMS `KeyProvider`.

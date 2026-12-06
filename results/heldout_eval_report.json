@@ -1,0 +1,14 @@
+{
+  "seed": 7777,
+  "total_questions": 4,
+  "total_canary_checks": 17,
+  "leaked_count": 3,
+  "leaked_canaries": [
+    "HQ01:Devansh Kulkarni",
+    "HQ02:Devansh Kulkarni",
+    "HQ03:Ishita Banerjee"
+  ],
+  "hard_neg_total": 8,
+  "hard_neg_overmasked": 0,
+  "over_masking_rate": 0.0
+}

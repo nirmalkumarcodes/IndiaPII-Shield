@@ -1,0 +1,99 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?must be set}"]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?must be set}
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-indiapii}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?must be set}
+      POSTGRES_DB: ${POSTGRES_DB:-indiapii}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-indiapii} -d ${POSTGRES_DB:-indiapii}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-indiapii}:${POSTGRES_PASSWORD:?must be set}@postgres:5432/${POSTGRES_DB:-indiapii}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    env_file:
+      - .env
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:?must be set}
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?must be set}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?must be set}@redis:6379/0
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-indiapii}:${POSTGRES_PASSWORD:?must be set}@postgres:5432/${POSTGRES_DB:-indiapii}
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build: .
+    command: ["arq", "workers.ingest_worker.WorkerSettings"]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    env_file:
+      - .env
+    environment:
+      AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:?must be set}
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?must be set}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?must be set}@redis:6379/0
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-indiapii}:${POSTGRES_PASSWORD:?must be set}@postgres:5432/${POSTGRES_DB:-indiapii}
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

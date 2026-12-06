@@ -122,6 +122,18 @@ _INDIAN_FIRST_NAMES = (
 _INDIAN_NAME_RE = re.compile(rf"\b(?:{_INDIAN_FIRST_NAMES})\s+[A-Z][a-z]{{1,24}}\b")
 
 
+_NER_CUE_RE = re.compile(
+    r"(?:[A-Z][a-z]+\s+[A-Z][a-z]+|\b(?:Mr\.|Mrs\.|Ms\.|Dr\.|Shri|Smt\.|S/o|D/o|W/o)\b|"
+    r"name:|city|address|location|company|org\b|नाम:)",
+    re.IGNORECASE,
+)
+
+
+def has_ner_cues(text: str) -> bool:
+    """Return True if text contains titlecase/prefix/keyword cues worth running NER on."""
+    return _NER_CUE_RE.search(text) is not None
+
+
 class NerRecognizer:
     """NER-based recognizer mapping backend labels to PERSON, LOCATION, and low-priority ORG."""
 
@@ -155,9 +167,38 @@ class NerRecognizer:
         """Return NER candidates in original-text coordinates with source='ner'."""
         if not text:
             return []
+        if self._predictor is None and not has_ner_cues(text):
+            return []
+        return self._postprocess_spans(text, self._run_backend(text))
 
+    def find_batch(self, texts: Sequence[str]) -> list[list[Candidate]]:
+        """Run batched NER (using spaCy nlp.pipe when available) with cue gating."""
+        if not texts:
+            return []
+        if self._predictor is None and self.backend == "spacy":
+            results: list[list[Candidate]] = [[] for _ in texts]
+            cue_indices = [i for i, t in enumerate(texts) if t and has_ner_cues(t)]
+            if not cue_indices:
+                return results
+            nlp = _load_spacy_model(self.model_name)
+            docs = nlp.pipe([texts[i] for i in cue_indices])
+            for idx, doc in zip(cue_indices, docs, strict=True):
+                raw = [
+                    RawNerSpan(
+                        label=str(ent.label_),
+                        start=int(ent.start_char),
+                        end=int(ent.end_char),
+                        score=0.78,
+                    )
+                    for ent in doc.ents
+                ]
+                results[idx] = self._postprocess_spans(texts[idx], raw)
+            return results
+        return [self.find(t) for t in texts]
+
+    def _postprocess_spans(self, text: str, raw_spans: Sequence[RawNerSpan]) -> list[Candidate]:
         candidates: list[Candidate] = []
-        for span in self._run_backend(text):
+        for span in raw_spans:
             mapped = _LABEL_MAP.get(span.label.upper())
             if mapped is None:
                 continue
