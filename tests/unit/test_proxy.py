@@ -193,6 +193,28 @@ def test_stream_buffer_caps_unclosed_angle_bracket() -> None:
     assert len(buf.flush()) == 16
 
 
+def test_stream_buffer_token_split_across_three_plus_chunks() -> None:
+    buf = StreamTokenBuffer(detokenize_fn=lambda tok: "ABCPK0000F" if tok == "<PAN_0123456789>" else None)
+    out = []
+    for chunk in ("Your PAN is <PA", "N_0123", "4567", "89> today."):
+        out.append(buf.feed(chunk))
+    out.append(buf.flush())
+    assert "".join(out) == "Your PAN is ABCPK0000F today."
+
+
+def test_stream_buffer_flush_with_unclosed_angle_bracket() -> None:
+    buf = StreamTokenBuffer()
+    assert buf.feed("prefix <PAN_123") == "prefix "
+    assert buf.flush() == "<PAN_123"
+
+
+def test_stream_buffer_normal_math_and_html_angle_brackets() -> None:
+    buf = StreamTokenBuffer()
+    text = "if a < b and c > d"
+    out = buf.feed(text) + buf.flush()
+    assert out == text
+
+
 def test_circuit_breaker_and_retries() -> None:
     breaker = CircuitBreaker(failure_threshold=2, recovery_timeout_seconds=60.0)
     attempts = 0

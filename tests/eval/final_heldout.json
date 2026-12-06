@@ -1,0 +1,765 @@
+{
+  "seed": 99991,
+  "docs": [
+    {
+      "id": "FH-001",
+      "text": "Cloud Operations - Settlement Report (Batch Alpha)\nName: Gaurav Patel\nEmail: gaurav.patel.0@heldout-demo.example | Mobile: +91 7216881856 | UPI: gaurav.patel0@okdemo\nPAN: YIIAQ7270E | Aadhaar: 7254 4319 5572 | GSTIN: 16YIIAQ7270E1ZA\nBank Account: 489110762726\n",
+      "pii_items": [
+        "Gaurav Patel",
+        "gaurav.patel.0@heldout-demo.example",
+        "+91 7216881856",
+        "gaurav.patel0@okdemo",
+        "YIIAQ7270E",
+        "7254 4319 5572",
+        "16YIIAQ7270E1ZA",
+        "489110762726"
+      ],
+      "hard_negatives": [
+        "Cloud Operations",
+        "Settlement Report",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-002",
+      "text": "Audit Committee - Kolkata Branch (Batch Sigma)\nPrimary reviewer Nikhil Chatterjee approved the request.\nEmail: nikhil.chatterjee.1@heldout-demo.example | Mobile: +91 8414488050 | UPI: nikhil.chatterjee1@okdemo\nPAN: CCTGM4041P | Aadhaar: 6816 1373 6924 | GSTIN: 23CCTGM4041P1ZL\nBank Account: 728250118957\n",
+      "pii_items": [
+        "Nikhil Chatterjee",
+        "nikhil.chatterjee.1@heldout-demo.example",
+        "+91 8414488050",
+        "nikhil.chatterjee1@okdemo",
+        "CCTGM4041P",
+        "6816 1373 6924",
+        "23CCTGM4041P1ZL",
+        "728250118957"
+      ],
+      "hard_negatives": [
+        "Audit Committee",
+        "Kolkata Branch",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-003",
+      "text": "Cloud Operations - Settlement Report (Batch Omega)\nPrimary reviewer Nikhil Tiwari approved the request.\nEmail: nikhil.tiwari.2@heldout-demo.example | Mobile: +91 6226867162 | UPI: nikhil.tiwari2@okdemo\nPAN: ZKECN6702C | Aadhaar: 5472 5111 1951 | GSTIN: 15ZKECN6702C1ZN\nBank Account: 620668686916\n",
+      "pii_items": [
+        "Nikhil Tiwari",
+        "nikhil.tiwari.2@heldout-demo.example",
+        "+91 6226867162",
+        "nikhil.tiwari2@okdemo",
+        "ZKECN6702C",
+        "5472 5111 1951",
+        "15ZKECN6702C1ZN",
+        "620668686916"
+      ],
+      "hard_negatives": [
+        "Cloud Operations",
+        "Settlement Report",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-004",
+      "text": "Compliance Division - Kolkata Branch (Batch Sigma)\nPrimary reviewer Nikhil Menon approved the request.\nEmail: nikhil.menon.3@heldout-demo.example | Mobile: +91 9472608403 | UPI: nikhil.menon3@okdemo\nPAN: BTVLC3741M | Aadhaar: 7423 2264 9000 | GSTIN: 18BTVLC3741M1ZC\nBank Account: 748809562627\n",
+      "pii_items": [
+        "Nikhil Menon",
+        "nikhil.menon.3@heldout-demo.example",
+        "+91 9472608403",
+        "nikhil.menon3@okdemo",
+        "BTVLC3741M",
+        "7423 2264 9000",
+        "18BTVLC3741M1ZC",
+        "748809562627"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Kolkata Branch",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-005",
+      "text": "Axis Bank - Hyderabad Desk (Batch Sigma)\nName: Harish Menon\nEmail: harish.menon.4@heldout-demo.example | Mobile: +91 9706592709 | UPI: harish.menon4@okdemo\nPAN: PFIPV7438I | Aadhaar: 4485 0743 8306 | GSTIN: 30PFIPV7438I1ZP\nBank Account: 538782324220\n",
+      "pii_items": [
+        "Harish Menon",
+        "harish.menon.4@heldout-demo.example",
+        "+91 9706592709",
+        "harish.menon4@okdemo",
+        "PFIPV7438I",
+        "4485 0743 8306",
+        "30PFIPV7438I1ZP",
+        "538782324220"
+      ],
+      "hard_negatives": [
+        "Axis Bank",
+        "Hyderabad Desk",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-006",
+      "text": "Axis Bank - Tax Summary (Batch Delta)\nPrimary reviewer Kunal Bhatt approved the request.\nEmail: kunal.bhatt.5@heldout-demo.example | Mobile: +91 7223998254 | UPI: kunal.bhatt5@okdemo\nPAN: KDWPZ7272K | Aadhaar: 7519 8592 4032 | GSTIN: 26KDWPZ7272K1Z1\nBank Account: 560609471944\n",
+      "pii_items": [
+        "Kunal Bhatt",
+        "kunal.bhatt.5@heldout-demo.example",
+        "+91 7223998254",
+        "kunal.bhatt5@okdemo",
+        "KDWPZ7272K",
+        "7519 8592 4032",
+        "26KDWPZ7272K1Z1",
+        "560609471944"
+      ],
+      "hard_negatives": [
+        "Axis Bank",
+        "Tax Summary",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-007",
+      "text": "Cloud Operations - Kolkata Branch (Batch Omega)\nPrimary reviewer Pallavi Chatterjee approved the request.\nEmail: pallavi.chatterjee.6@heldout-demo.example | Mobile: +91 7784203856 | UPI: pallavi.chatterjee6@okdemo\nPAN: PZICN1632V | Aadhaar: 4867 2371 8293 | GSTIN: 11PZICN1632V1Z9\nBank Account: 267673746277\n",
+      "pii_items": [
+        "Pallavi Chatterjee",
+        "pallavi.chatterjee.6@heldout-demo.example",
+        "+91 7784203856",
+        "pallavi.chatterjee6@okdemo",
+        "PZICN1632V",
+        "4867 2371 8293",
+        "11PZICN1632V1Z9",
+        "267673746277"
+      ],
+      "hard_negatives": [
+        "Cloud Operations",
+        "Kolkata Branch",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-008",
+      "text": "Federal Bank - Vendor Ledger (Batch Delta)\nPrimary reviewer Pranav Reddy approved the request.\nEmail: pranav.reddy.7@heldout-demo.example | Mobile: +91 9689371470 | UPI: pranav.reddy7@okdemo\nPAN: MNHBN6938U | Aadhaar: 7925 2085 0960 | GSTIN: 21MNHBN6938U1ZL\nBank Account: 622622015704\n",
+      "pii_items": [
+        "Pranav Reddy",
+        "pranav.reddy.7@heldout-demo.example",
+        "+91 9689371470",
+        "pranav.reddy7@okdemo",
+        "MNHBN6938U",
+        "7925 2085 0960",
+        "21MNHBN6938U1ZL",
+        "622622015704"
+      ],
+      "hard_negatives": [
+        "Federal Bank",
+        "Vendor Ledger",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-009",
+      "text": "Compliance Division - Ahmedabad Center (Batch Omega)\nName: Pallavi Iyer\nEmail: pallavi.iyer.8@heldout-demo.example | Mobile: +91 9758132227 | UPI: pallavi.iyer8@okdemo\nPAN: MIXLH6770H | Aadhaar: 7674 5808 2713 | GSTIN: 14MIXLH6770H1ZO\nBank Account: 524790333710\n",
+      "pii_items": [
+        "Pallavi Iyer",
+        "pallavi.iyer.8@heldout-demo.example",
+        "+91 9758132227",
+        "pallavi.iyer8@okdemo",
+        "MIXLH6770H",
+        "7674 5808 2713",
+        "14MIXLH6770H1ZO",
+        "524790333710"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Ahmedabad Center",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-010",
+      "text": "Audit Committee - Settlement Report (Batch Sigma)\nPrimary reviewer Nandini Iyer approved the request.\nEmail: nandini.iyer.9@heldout-demo.example | Mobile: +91 9855597509 | UPI: nandini.iyer9@okdemo\nPAN: ZDOBE7291S | Aadhaar: 5691 8821 7554 | GSTIN: 23ZDOBE7291S1ZV\nBank Account: 749238759226\n",
+      "pii_items": [
+        "Nandini Iyer",
+        "nandini.iyer.9@heldout-demo.example",
+        "+91 9855597509",
+        "nandini.iyer9@okdemo",
+        "ZDOBE7291S",
+        "5691 8821 7554",
+        "23ZDOBE7291S1ZV",
+        "749238759226"
+      ],
+      "hard_negatives": [
+        "Audit Committee",
+        "Settlement Report",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-011",
+      "text": "Cloud Operations - Pune Hub (Batch Sigma)\nPrimary reviewer Harish Iyer approved the request.\nEmail: harish.iyer.10@heldout-demo.example | Mobile: +91 9345170131 | UPI: harish.iyer10@okdemo\nPAN: UNTLI1507D | Aadhaar: 9385 1801 2627 | GSTIN: 16UNTLI1507D1ZW\nBank Account: 278240342449\n",
+      "pii_items": [
+        "Harish Iyer",
+        "harish.iyer.10@heldout-demo.example",
+        "+91 9345170131",
+        "harish.iyer10@okdemo",
+        "UNTLI1507D",
+        "9385 1801 2627",
+        "16UNTLI1507D1ZW",
+        "278240342449"
+      ],
+      "hard_negatives": [
+        "Cloud Operations",
+        "Pune Hub",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-012",
+      "text": "Federal Bank - Kolkata Branch (Batch Omega)\nPrimary reviewer Nikhil Iyer approved the request.\nEmail: nikhil.iyer.11@heldout-demo.example | Mobile: +91 9414210174 | UPI: nikhil.iyer11@okdemo\nPAN: JEBCF3794R | Aadhaar: 7450 2728 4820 | GSTIN: 20JEBCF3794R1ZR\nBank Account: 261577279392\n",
+      "pii_items": [
+        "Nikhil Iyer",
+        "nikhil.iyer.11@heldout-demo.example",
+        "+91 9414210174",
+        "nikhil.iyer11@okdemo",
+        "JEBCF3794R",
+        "7450 2728 4820",
+        "20JEBCF3794R1ZR",
+        "261577279392"
+      ],
+      "hard_negatives": [
+        "Federal Bank",
+        "Kolkata Branch",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-013",
+      "text": "Audit Committee - Hyderabad Desk (Batch Sigma)\nName: Deepak Reddy\nEmail: deepak.reddy.12@heldout-demo.example | Mobile: +91 6949434985 | UPI: deepak.reddy12@okdemo\nPAN: WEWFR2867I | Aadhaar: 6317 8954 5618 | GSTIN: 32WEWFR2867I1ZS\nBank Account: 526577320748\n",
+      "pii_items": [
+        "Deepak Reddy",
+        "deepak.reddy.12@heldout-demo.example",
+        "+91 6949434985",
+        "deepak.reddy12@okdemo",
+        "WEWFR2867I",
+        "6317 8954 5618",
+        "32WEWFR2867I1ZS",
+        "526577320748"
+      ],
+      "hard_negatives": [
+        "Audit Committee",
+        "Hyderabad Desk",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-014",
+      "text": "Kotak Mahindra - Project Horizon (Batch Alpha)\nPrimary reviewer Nandini Patel approved the request.\nEmail: nandini.patel.13@heldout-demo.example | Mobile: +91 7385273673 | UPI: nandini.patel13@okdemo\nPAN: AGWGA5462Z | Aadhaar: 3593 7826 2481 | GSTIN: 22AGWGA5462Z1ZV\nBank Account: 738995332646\n",
+      "pii_items": [
+        "Nandini Patel",
+        "nandini.patel.13@heldout-demo.example",
+        "+91 7385273673",
+        "nandini.patel13@okdemo",
+        "AGWGA5462Z",
+        "3593 7826 2481",
+        "22AGWGA5462Z1ZV",
+        "738995332646"
+      ],
+      "hard_negatives": [
+        "Kotak Mahindra",
+        "Project Horizon",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-015",
+      "text": "Cloud Operations - Quarterly Invoice (Batch Alpha)\nPrimary reviewer Varun Bhatt approved the request.\nEmail: varun.bhatt.14@heldout-demo.example | Mobile: +91 8146452024 | UPI: varun.bhatt14@okdemo\nPAN: OXDBZ9258Q | Aadhaar: 2898 1684 7905 | GSTIN: 18OXDBZ9258Q1ZJ\nBank Account: 328640275518\n",
+      "pii_items": [
+        "Varun Bhatt",
+        "varun.bhatt.14@heldout-demo.example",
+        "+91 8146452024",
+        "varun.bhatt14@okdemo",
+        "OXDBZ9258Q",
+        "2898 1684 7905",
+        "18OXDBZ9258Q1ZJ",
+        "328640275518"
+      ],
+      "hard_negatives": [
+        "Cloud Operations",
+        "Quarterly Invoice",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-016",
+      "text": "Finance Desk - Vendor Ledger (Batch Omega)\nPrimary reviewer Nikhil Chatterjee approved the request.\nEmail: nikhil.chatterjee.15@heldout-demo.example | Mobile: +91 9752650063 | UPI: nikhil.chatterjee15@okdemo\nPAN: VYJTZ2236S | Aadhaar: 5808 9157 5400 | GSTIN: 26VYJTZ2236S1ZM\nBank Account: 822187317911\n",
+      "pii_items": [
+        "Nikhil Chatterjee",
+        "nikhil.chatterjee.15@heldout-demo.example",
+        "+91 9752650063",
+        "nikhil.chatterjee15@okdemo",
+        "VYJTZ2236S",
+        "5808 9157 5400",
+        "26VYJTZ2236S1ZM",
+        "822187317911"
+      ],
+      "hard_negatives": [
+        "Finance Desk",
+        "Vendor Ledger",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-017",
+      "text": "Compliance Division - Pune Hub (Batch Sigma)\nName: Tanvi Kapoor\nEmail: tanvi.kapoor.16@heldout-demo.example | Mobile: +91 8448241790 | UPI: tanvi.kapoor16@okdemo\nPAN: PNTCG4900V | Aadhaar: 8882 0206 6943 | GSTIN: 33PNTCG4900V1ZM\nBank Account: 461743836775\n",
+      "pii_items": [
+        "Tanvi Kapoor",
+        "tanvi.kapoor.16@heldout-demo.example",
+        "+91 8448241790",
+        "tanvi.kapoor16@okdemo",
+        "PNTCG4900V",
+        "8882 0206 6943",
+        "33PNTCG4900V1ZM",
+        "461743836775"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Pune Hub",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-018",
+      "text": "IndusInd Bank - Tax Summary (Batch Delta)\nPrimary reviewer Manish Iyer approved the request.\nEmail: manish.iyer.17@heldout-demo.example | Mobile: +91 6122294283 | UPI: manish.iyer17@okdemo\nPAN: NPFLS2485Z | Aadhaar: 5159 9330 3628 | GSTIN: 11NPFLS2485Z1ZP\nBank Account: 616032638636\n",
+      "pii_items": [
+        "Manish Iyer",
+        "manish.iyer.17@heldout-demo.example",
+        "+91 6122294283",
+        "manish.iyer17@okdemo",
+        "NPFLS2485Z",
+        "5159 9330 3628",
+        "11NPFLS2485Z1ZP",
+        "616032638636"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Tax Summary",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-019",
+      "text": "Compliance Division - Project Horizon (Batch Alpha)\nPrimary reviewer Nikhil Reddy approved the request.\nEmail: nikhil.reddy.18@heldout-demo.example | Mobile: +91 8251891727 | UPI: nikhil.reddy18@okdemo\nPAN: PDCGW5832D | Aadhaar: 4709 8409 7773 | GSTIN: 29PDCGW5832D1ZH\nBank Account: 930531343815\n",
+      "pii_items": [
+        "Nikhil Reddy",
+        "nikhil.reddy.18@heldout-demo.example",
+        "+91 8251891727",
+        "nikhil.reddy18@okdemo",
+        "PDCGW5832D",
+        "4709 8409 7773",
+        "29PDCGW5832D1ZH",
+        "930531343815"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Project Horizon",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-020",
+      "text": "IndusInd Bank - Tax Summary (Batch Omega)\nPrimary reviewer Swati Saxena approved the request.\nEmail: swati.saxena.19@heldout-demo.example | Mobile: +91 8616167744 | UPI: swati.saxena19@okdemo\nPAN: PORCM1012M | Aadhaar: 8364 2650 9355 | GSTIN: 13PORCM1012M1ZB\nBank Account: 434518963586\n",
+      "pii_items": [
+        "Swati Saxena",
+        "swati.saxena.19@heldout-demo.example",
+        "+91 8616167744",
+        "swati.saxena19@okdemo",
+        "PORCM1012M",
+        "8364 2650 9355",
+        "13PORCM1012M1ZB",
+        "434518963586"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Tax Summary",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-021",
+      "text": "Compliance Division - Hyderabad Desk (Batch Sigma)\nName: Aishwarya Bhatt\nEmail: aishwarya.bhatt.20@heldout-demo.example | Mobile: +91 9900751868 | UPI: aishwarya.bhatt20@okdemo\nPAN: REJFI9516V | Aadhaar: 4496 4074 9542 | GSTIN: 35REJFI9516V1ZN\nBank Account: 966551985331\n",
+      "pii_items": [
+        "Aishwarya Bhatt",
+        "aishwarya.bhatt.20@heldout-demo.example",
+        "+91 9900751868",
+        "aishwarya.bhatt20@okdemo",
+        "REJFI9516V",
+        "4496 4074 9542",
+        "35REJFI9516V1ZN",
+        "966551985331"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Hyderabad Desk",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-022",
+      "text": "Audit Committee - Pune Hub (Batch Alpha)\nPrimary reviewer Harish Patel approved the request.\nEmail: harish.patel.21@heldout-demo.example | Mobile: +91 8573809498 | UPI: harish.patel21@okdemo\nPAN: SACBP6006F | Aadhaar: 2510 4216 6164 | GSTIN: 23SACBP6006F1ZH\nBank Account: 973730484147\n",
+      "pii_items": [
+        "Harish Patel",
+        "harish.patel.21@heldout-demo.example",
+        "+91 8573809498",
+        "harish.patel21@okdemo",
+        "SACBP6006F",
+        "2510 4216 6164",
+        "23SACBP6006F1ZH",
+        "973730484147"
+      ],
+      "hard_negatives": [
+        "Audit Committee",
+        "Pune Hub",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-023",
+      "text": "Federal Bank - Tax Summary (Batch Omega)\nPrimary reviewer Manish Saxena approved the request.\nEmail: manish.saxena.22@heldout-demo.example | Mobile: +91 6987065887 | UPI: manish.saxena22@okdemo\nPAN: HFTTZ6058A | Aadhaar: 4614 7538 9295 | GSTIN: 12HFTTZ6058A1ZR\nBank Account: 721932977138\n",
+      "pii_items": [
+        "Manish Saxena",
+        "manish.saxena.22@heldout-demo.example",
+        "+91 6987065887",
+        "manish.saxena22@okdemo",
+        "HFTTZ6058A",
+        "4614 7538 9295",
+        "12HFTTZ6058A1ZR",
+        "721932977138"
+      ],
+      "hard_negatives": [
+        "Federal Bank",
+        "Tax Summary",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-024",
+      "text": "Finance Desk - Annual Statement (Batch Omega)\nPrimary reviewer Kunal Saxena approved the request.\nEmail: kunal.saxena.23@heldout-demo.example | Mobile: +91 7738292330 | UPI: kunal.saxena23@okdemo\nPAN: YABJU4848N | Aadhaar: 7577 2322 1241 | GSTIN: 23YABJU4848N1ZV\nBank Account: 811569054874\n",
+      "pii_items": [
+        "Kunal Saxena",
+        "kunal.saxena.23@heldout-demo.example",
+        "+91 7738292330",
+        "kunal.saxena23@okdemo",
+        "YABJU4848N",
+        "7577 2322 1241",
+        "23YABJU4848N1ZV",
+        "811569054874"
+      ],
+      "hard_negatives": [
+        "Finance Desk",
+        "Annual Statement",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-025",
+      "text": "Axis Bank - Tax Summary (Batch Sigma)\nName: Shruti Bhatt\nEmail: shruti.bhatt.24@heldout-demo.example | Mobile: +91 7244360548 | UPI: shruti.bhatt24@okdemo\nPAN: KDMCN4734E | Aadhaar: 5618 7347 8688 | GSTIN: 27KDMCN4734E1ZW\nBank Account: 856988619216\n",
+      "pii_items": [
+        "Shruti Bhatt",
+        "shruti.bhatt.24@heldout-demo.example",
+        "+91 7244360548",
+        "shruti.bhatt24@okdemo",
+        "KDMCN4734E",
+        "5618 7347 8688",
+        "27KDMCN4734E1ZW",
+        "856988619216"
+      ],
+      "hard_negatives": [
+        "Axis Bank",
+        "Tax Summary",
+        "Batch Sigma"
+      ]
+    },
+    {
+      "id": "FH-026",
+      "text": "IndusInd Bank - Kolkata Branch (Batch Alpha)\nPrimary reviewer Bhavna Bhatt approved the request.\nEmail: bhavna.bhatt.25@heldout-demo.example | Mobile: +91 9966614782 | UPI: bhavna.bhatt25@okdemo\nPAN: JMUAZ7474C | Aadhaar: 2388 4419 8469 | GSTIN: 31JMUAZ7474C1Z2\nBank Account: 178220099315\n",
+      "pii_items": [
+        "Bhavna Bhatt",
+        "bhavna.bhatt.25@heldout-demo.example",
+        "+91 9966614782",
+        "bhavna.bhatt25@okdemo",
+        "JMUAZ7474C",
+        "2388 4419 8469",
+        "31JMUAZ7474C1Z2",
+        "178220099315"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Kolkata Branch",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-027",
+      "text": "Audit Committee - Vendor Ledger (Batch Delta)\nPrimary reviewer Bhavna Verma approved the request.\nEmail: bhavna.verma.26@heldout-demo.example | Mobile: +91 7942902267 | UPI: bhavna.verma26@okdemo\nPAN: YKBHC1257Y | Aadhaar: 4765 7972 0977 | GSTIN: 29YKBHC1257Y1ZA\nBank Account: 751089703740\n",
+      "pii_items": [
+        "Bhavna Verma",
+        "bhavna.verma.26@heldout-demo.example",
+        "+91 7942902267",
+        "bhavna.verma26@okdemo",
+        "YKBHC1257Y",
+        "4765 7972 0977",
+        "29YKBHC1257Y1ZA",
+        "751089703740"
+      ],
+      "hard_negatives": [
+        "Audit Committee",
+        "Vendor Ledger",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-028",
+      "text": "IndusInd Bank - Annual Statement (Batch Alpha)\nPrimary reviewer Ritika Chatterjee approved the request.\nEmail: ritika.chatterjee.27@heldout-demo.example | Mobile: +91 6957714834 | UPI: ritika.chatterjee27@okdemo\nPAN: OGBJZ3250I | Aadhaar: 2319 2184 8617 | GSTIN: 20OGBJZ3250I1ZI\nBank Account: 344511137327\n",
+      "pii_items": [
+        "Ritika Chatterjee",
+        "ritika.chatterjee.27@heldout-demo.example",
+        "+91 6957714834",
+        "ritika.chatterjee27@okdemo",
+        "OGBJZ3250I",
+        "2319 2184 8617",
+        "20OGBJZ3250I1ZI",
+        "344511137327"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Annual Statement",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-029",
+      "text": "Federal Bank - Kolkata Branch (Batch Delta)\nName: Nikhil Tiwari\nEmail: nikhil.tiwari.28@heldout-demo.example | Mobile: +91 8697819953 | UPI: nikhil.tiwari28@okdemo\nPAN: RSYLZ4070N | Aadhaar: 6208 7245 0961 | GSTIN: 32RSYLZ4070N1ZG\nBank Account: 119872048167\n",
+      "pii_items": [
+        "Nikhil Tiwari",
+        "nikhil.tiwari.28@heldout-demo.example",
+        "+91 8697819953",
+        "nikhil.tiwari28@okdemo",
+        "RSYLZ4070N",
+        "6208 7245 0961",
+        "32RSYLZ4070N1ZG",
+        "119872048167"
+      ],
+      "hard_negatives": [
+        "Federal Bank",
+        "Kolkata Branch",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-030",
+      "text": "Finance Desk - Pune Hub (Batch Omega)\nPrimary reviewer Deepak Malhotra approved the request.\nEmail: deepak.malhotra.29@heldout-demo.example | Mobile: +91 8313254553 | UPI: deepak.malhotra29@okdemo\nPAN: IWTLN6934D | Aadhaar: 3478 0037 5361 | GSTIN: 11IWTLN6934D1ZE\nBank Account: 619895953861\n",
+      "pii_items": [
+        "Deepak Malhotra",
+        "deepak.malhotra.29@heldout-demo.example",
+        "+91 8313254553",
+        "deepak.malhotra29@okdemo",
+        "IWTLN6934D",
+        "3478 0037 5361",
+        "11IWTLN6934D1ZE",
+        "619895953861"
+      ],
+      "hard_negatives": [
+        "Finance Desk",
+        "Pune Hub",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-031",
+      "text": "IndusInd Bank - Kolkata Branch (Batch Alpha)\nPrimary reviewer Pranav Malhotra approved the request.\nEmail: pranav.malhotra.30@heldout-demo.example | Mobile: +91 6264120311 | UPI: pranav.malhotra30@okdemo\nPAN: SMJTF3259G | Aadhaar: 4601 6378 4644 | GSTIN: 24SMJTF3259G1ZH\nBank Account: 828237876716\n",
+      "pii_items": [
+        "Pranav Malhotra",
+        "pranav.malhotra.30@heldout-demo.example",
+        "+91 6264120311",
+        "pranav.malhotra30@okdemo",
+        "SMJTF3259G",
+        "4601 6378 4644",
+        "24SMJTF3259G1ZH",
+        "828237876716"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Kolkata Branch",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-032",
+      "text": "IndusInd Bank - Quarterly Invoice (Batch Alpha)\nPrimary reviewer Tanvi Tiwari approved the request.\nEmail: tanvi.tiwari.31@heldout-demo.example | Mobile: +91 9763801393 | UPI: tanvi.tiwari31@okdemo\nPAN: URTCE9892K | Aadhaar: 8991 0084 6308 | GSTIN: 15URTCE9892K1Z2\nBank Account: 913936158101\n",
+      "pii_items": [
+        "Tanvi Tiwari",
+        "tanvi.tiwari.31@heldout-demo.example",
+        "+91 9763801393",
+        "tanvi.tiwari31@okdemo",
+        "URTCE9892K",
+        "8991 0084 6308",
+        "15URTCE9892K1Z2",
+        "913936158101"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Quarterly Invoice",
+        "Batch Alpha"
+      ]
+    },
+    {
+      "id": "FH-033",
+      "text": "IndusInd Bank - Tax Summary (Batch Omega)\nName: Varun Saxena\nEmail: varun.saxena.32@heldout-demo.example | Mobile: +91 6774858654 | UPI: varun.saxena32@okdemo\nPAN: GBCCV6228O | Aadhaar: 7868 9003 8002 | GSTIN: 13GBCCV6228O1ZT\nBank Account: 850323078531\n",
+      "pii_items": [
+        "Varun Saxena",
+        "varun.saxena.32@heldout-demo.example",
+        "+91 6774858654",
+        "varun.saxena32@okdemo",
+        "GBCCV6228O",
+        "7868 9003 8002",
+        "13GBCCV6228O1ZT",
+        "850323078531"
+      ],
+      "hard_negatives": [
+        "IndusInd Bank",
+        "Tax Summary",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-034",
+      "text": "Compliance Division - Settlement Report (Batch Delta)\nPrimary reviewer Aishwarya Tiwari approved the request.\nEmail: aishwarya.tiwari.33@heldout-demo.example | Mobile: +91 8316337298 | UPI: aishwarya.tiwari33@okdemo\nPAN: GXQHR3218A | Aadhaar: 6740 0848 6323 | GSTIN: 18GXQHR3218A1ZR\nBank Account: 475353616905\n",
+      "pii_items": [
+        "Aishwarya Tiwari",
+        "aishwarya.tiwari.33@heldout-demo.example",
+        "+91 8316337298",
+        "aishwarya.tiwari33@okdemo",
+        "GXQHR3218A",
+        "6740 0848 6323",
+        "18GXQHR3218A1ZR",
+        "475353616905"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Settlement Report",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-035",
+      "text": "Axis Bank - Tax Summary (Batch Delta)\nPrimary reviewer Harish Joshi approved the request.\nEmail: harish.joshi.34@heldout-demo.example | Mobile: +91 6367468450 | UPI: harish.joshi34@okdemo\nPAN: PMKAF5365M | Aadhaar: 5922 5599 4846 | GSTIN: 31PMKAF5365M1ZB\nBank Account: 337570179599\n",
+      "pii_items": [
+        "Harish Joshi",
+        "harish.joshi.34@heldout-demo.example",
+        "+91 6367468450",
+        "harish.joshi34@okdemo",
+        "PMKAF5365M",
+        "5922 5599 4846",
+        "31PMKAF5365M1ZB",
+        "337570179599"
+      ],
+      "hard_negatives": [
+        "Axis Bank",
+        "Tax Summary",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-036",
+      "text": "Finance Desk - Quarterly Invoice (Batch Delta)\nPrimary reviewer Nikhil Malhotra approved the request.\nEmail: nikhil.malhotra.35@heldout-demo.example | Mobile: +91 9496371627 | UPI: nikhil.malhotra35@okdemo\nPAN: IQJLK5316H | Aadhaar: 8526 9761 4771 | GSTIN: 20IQJLK5316H1Z6\nBank Account: 246348777546\n",
+      "pii_items": [
+        "Nikhil Malhotra",
+        "nikhil.malhotra.35@heldout-demo.example",
+        "+91 9496371627",
+        "nikhil.malhotra35@okdemo",
+        "IQJLK5316H",
+        "8526 9761 4771",
+        "20IQJLK5316H1Z6",
+        "246348777546"
+      ],
+      "hard_negatives": [
+        "Finance Desk",
+        "Quarterly Invoice",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-037",
+      "text": "Compliance Division - Tax Summary (Batch Delta)\nName: Shruti Kapoor\nEmail: shruti.kapoor.36@heldout-demo.example | Mobile: +91 6137187769 | UPI: shruti.kapoor36@okdemo\nPAN: PYCGY1825K | Aadhaar: 3875 9183 3144 | GSTIN: 21PYCGY1825K1ZG\nBank Account: 989638421385\n",
+      "pii_items": [
+        "Shruti Kapoor",
+        "shruti.kapoor.36@heldout-demo.example",
+        "+91 6137187769",
+        "shruti.kapoor36@okdemo",
+        "PYCGY1825K",
+        "3875 9183 3144",
+        "21PYCGY1825K1ZG",
+        "989638421385"
+      ],
+      "hard_negatives": [
+        "Compliance Division",
+        "Tax Summary",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-038",
+      "text": "Federal Bank - Vendor Ledger (Batch Omega)\nPrimary reviewer Kunal Patel approved the request.\nEmail: kunal.patel.37@heldout-demo.example | Mobile: +91 7964804477 | UPI: kunal.patel37@okdemo\nPAN: SOLCD1822S | Aadhaar: 6807 5835 7376 | GSTIN: 32SOLCD1822S1Z1\nBank Account: 293367098071\n",
+      "pii_items": [
+        "Kunal Patel",
+        "kunal.patel.37@heldout-demo.example",
+        "+91 7964804477",
+        "kunal.patel37@okdemo",
+        "SOLCD1822S",
+        "6807 5835 7376",
+        "32SOLCD1822S1Z1",
+        "293367098071"
+      ],
+      "hard_negatives": [
+        "Federal Bank",
+        "Vendor Ledger",
+        "Batch Omega"
+      ]
+    },
+    {
+      "id": "FH-039",
+      "text": "Cloud Operations - Project Horizon (Batch Delta)\nPrimary reviewer Pallavi Tiwari approved the request.\nEmail: pallavi.tiwari.38@heldout-demo.example | Mobile: +91 7885394143 | UPI: pallavi.tiwari38@okdemo\nPAN: QKSPH4872G | Aadhaar: 9801 7999 0017 | GSTIN: 21QKSPH4872G1ZL\nBank Account: 162330804270\n",
+      "pii_items": [
+        "Pallavi Tiwari",
+        "pallavi.tiwari.38@heldout-demo.example",
+        "+91 7885394143",
+        "pallavi.tiwari38@okdemo",
+        "QKSPH4872G",
+        "9801 7999 0017",
+        "21QKSPH4872G1ZL",
+        "162330804270"
+      ],
+      "hard_negatives": [
+        "Cloud Operations",
+        "Project Horizon",
+        "Batch Delta"
+      ]
+    },
+    {
+      "id": "FH-040",
+      "text": "Axis Bank - Pune Hub (Batch Omega)\nPrimary reviewer Nandini Kapoor approved the request.\nEmail: nandini.kapoor.39@heldout-demo.example | Mobile: +91 7313195008 | UPI: nandini.kapoor39@okdemo\nPAN: MXNAJ1572U | Aadhaar: 7176 2557 2948 | GSTIN: 10MXNAJ1572U1ZG\nBank Account: 528829056014\n",
+      "pii_items": [
+        "Nandini Kapoor",
+        "nandini.kapoor.39@heldout-demo.example",
+        "+91 7313195008",
+        "nandini.kapoor39@okdemo",
+        "MXNAJ1572U",
+        "7176 2557 2948",
+        "10MXNAJ1572U1ZG",
+        "528829056014"
+      ],
+      "hard_negatives": [
+        "Axis Bank",
+        "Pune Hub",
+        "Batch Omega"
+      ]
+    }
+  ]
+}

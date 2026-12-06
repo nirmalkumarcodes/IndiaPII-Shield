@@ -1,0 +1,36 @@
+{
+  "seed": 99991,
+  "total_docs": 40,
+  "total_pii": 320,
+  "caught_pii": 280,
+  "missed_pii": 40,
+  "recall": 0.875,
+  "recall_ci95": [
+    0.8343,
+    0.9068
+  ],
+  "total_hard_negatives": 120,
+  "overmasked_hard_negatives": 0,
+  "over_masking_rate": 0.0,
+  "over_masking_ci95": [
+    0.0,
+    0.031
+  ],
+  "missed_examples_sample": [
+    "FH-001:Gaurav Patel",
+    "FH-002:Nikhil Chatterjee",
+    "FH-003:Nikhil Tiwari",
+    "FH-004:Nikhil Menon",
+    "FH-005:Harish Menon",
+    "FH-006:Kunal Bhatt",
+    "FH-007:Pallavi Chatterjee",
+    "FH-008:Pranav Reddy",
+    "FH-009:Pallavi Iyer",
+    "FH-010:Nandini Iyer",
+    "FH-011:Harish Iyer",
+    "FH-012:Nikhil Iyer",
+    "FH-013:Deepak Reddy",
+    "FH-014:Nandini Patel",
+    "FH-015:Varun Bhatt"
+  ]
+}
