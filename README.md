@@ -75,3 +75,32 @@ cp .env.example .env
 docker compose up --build
 ```
 The Compose stack runs `postgres` (with persistent `pgdata` volume), `redis` (password-protected, internal network only), one-shot `migrate` (`alembic upgrade head`), `api` (`127.0.0.1:8000`, healthchecked on `/healthz`), and `worker` (`arq workers.ingest_worker.WorkerSettings`). In production, replace `API_KEYS_JSON` with a database-backed `ApiKeyStore` and managed KMS `KeyProvider`.
+
+
+
+
+
+
+## IndiaPII Shield v1.0.0
+
+A PII firewall for LLM and RAG pipelines, built around Indian identifiers and the DPDP Act 2023. It supports DPDP-aligned technical safeguards; it does not certify legal compliance.
+
+### Highlights
+- **Hybrid detection:** Checksum-validated regex for Indian IDs plus cue-gated/batched NER for names and places
+- **Reversible tokenization vault:** Envelope-encrypted (`AES-256-GCM`) per-session keys with TTL preservation
+- **OpenAI-compatible proxy:** Streaming token restoration via lookahead SSE `StreamTokenBuffer`
+- **Tamper-evident audit log:** Hash-chained PostgreSQL audit sink with `GET /v1/audit/verify`
+- **Multi-tenant security:** Keyed HMAC-SHA256 API authentication with key-derived tenant isolation and per-tenant Redis rate limits
+
+### Measured Results (`docs/t14-eval-perf-report.md`)
+- **Final held-out set (`seed = 99991`, untuned, run once, `n = 320` across 40 docs):**
+  - **Structured IDs (`AADHAAR`, `PAN`, `GSTIN`, `UPI`, `PHONE`, `EMAIL`, `BANK_ACCOUNT`):** `280/280` = **100.0%** (`95% CI: 98.7%–100.0%`)
+  - **Title-less `PERSON` names:** `0/40` = **0.0%** (`95% CI: 0.0%–8.8%`)
+  - **Overall blended recall:** `280/320` = **87.5%** (`95% CI: 83.4%–90.7%`)
+  - **Over-masking (hard negatives):** `0/120` = **0.0%** (`95% CI: 0.0%–3.1%`)
+- **Red team:** `27/32` adversarial probes passed; `IFSC` allowed by default policy and 4 evasion misses documented under `Known Limits`
+- **Performance (50 concurrent users, 2m, 1 Uvicorn worker, `LLM_PROVIDER=mock`, short & 1-page text, Windows 11 Intel 12-core):** Aggregated `p50` `210 → 26 ms` (`8.1x`), `p95` `600 → 190 ms` (`3.2x`), throughput `87.5 → 136.3 RPS` (`0.00%` error rate)
+- **Container hardening:** Docker/Compose stack statically reviewed (pinned `python:3.12.8-slim-bookworm`, non-root `appuser`, `cap_drop: [ALL]`, internal-only Redis/Postgres); CI smoke test added in `v1.1`.
+
+### Known Limits
+Title-less Indian person names without honorific prefixes (`0/40` on held-out), punctuation-split phone numbers, and base64-encoded payloads. **Next step (`v1.1`):** NER gating ablation and Indic-language NER integration.
