@@ -4,25 +4,42 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "indiapii-shield"
-version = "0.1.0"
-description = "Backend PII firewall for LLM apps, RAG pipelines, and AI agents focused on Indian personal data."
+version = "1.2.0"
+description = "Backend PII firewall and Python SDK for LLM apps, RAG pipelines, and AI agents focused on Indian personal data."
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.0",
     "pyyaml>=6.0",
+    "cryptography>=42.0",
+    "regex>=2024.0",
+]
+
+[project.scripts]
+indiapii = "indiapii_shield.cli:main"
+
+[project.optional-dependencies]
+ner = [
+    "spacy>=3.7,<4.0",
+]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
     "sqlalchemy>=2.0",
     "alembic>=1.13",
     "psycopg[binary]>=3.2",
-    "fastapi>=0.115",
+    "redis>=5.0",
     "arq>=0.26",
+    "qdrant-client>=1.12",
+    "httpx>=0.27",
     "pypdf>=5.0",
     "python-docx>=1.1",
     "pytesseract>=0.3.13",
     "pillow>=11.0",
-    "qdrant-client>=1.12",
 ]
-
-[project.optional-dependencies]
+demo = [
+    "streamlit>=1.40",
+    "httpx>=0.27",
+]
 dev = [
     "pytest>=8.0",
     "ruff>=0.8",
@@ -31,22 +48,14 @@ dev = [
     "pre-commit>=4.0",
     "faker>=33.0",
     "types-PyYAML>=6.0",
-    "cryptography>=42.0",
-    "redis>=5.0",
     "fakeredis>=2.20",
-]
-ner = [
-    "spacy>=3.7",
-    "transformers>=4.44",
-    "torch>=2.4",
-]
-vault = [
-    "cryptography>=42.0",
-    "redis>=5.0",
 ]
 
 [tool.setuptools.packages.find]
-include = ["app*"]
+include = ["app*", "indiapii_shield*"]
+
+[tool.setuptools.package-data]
+"app.policy" = ["*.yaml"]
 
 [tool.ruff]
 target-version = "py312"
