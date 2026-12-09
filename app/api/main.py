@@ -57,7 +57,20 @@ def create_app(
     vault_backend = vault or InMemoryVault()
     vault_service = VaultService(vault_backend, audit_sink=sink)
 
-    app = FastAPI(title="IndiaPII Shield", version="0.1.0")
+    from contextlib import asynccontextmanager
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):  # type: ignore[no-untyped-def]
+        try:
+            from starlette.concurrency import run_in_threadpool
+            from app.detection.pipeline import detect
+
+            await run_in_threadpool(detect, "warmup", use_ner=True)
+        except Exception:
+            pass
+        yield
+
+    app = FastAPI(title="IndiaPII Shield", version="1.1.0", lifespan=lifespan)
     app.state.audit_store = store
     app.state.audit_hmac_key = hmac_key
     app.state.vault = vault_backend

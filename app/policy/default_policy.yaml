@@ -65,7 +65,7 @@ entities:
     min_confidence: 0.50
     keep_last: 0
   LOCATION:
-    action: mask
+    action: allow
     min_confidence: 0.70
     keep_last: 0
   ORG:

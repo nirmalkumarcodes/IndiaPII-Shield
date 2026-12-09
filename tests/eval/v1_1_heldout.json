@@ -1,0 +1,1722 @@
+[
+  {
+    "id": 0,
+    "text": "Customer Kiara Rao submitted KYC at Jaipur Unit.\nAadhaar: 7197 1077 9371, PAN: PJWLE9716N, GSTIN: 07PJWLE9716N4Z2.\nPhone: +91 90476-03178, UPI: kiara.rao11@ybl, Email: kiara_rao74@example.in.\nBank Account: 648933788475. Reference: Chennai Office / Quarterly Report.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Kiara Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "7197 1077 9371"
+      },
+      {
+        "type": "PAN",
+        "value": "PJWLE9716N"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07PJWLE9716N4Z2"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 90476-03178"
+      },
+      {
+        "type": "UPI",
+        "value": "kiara.rao11@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "kiara_rao74@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "648933788475"
+      }
+    ],
+    "hard_negatives": [
+      "Jaipur Unit",
+      "Chennai Office",
+      "Quarterly Report"
+    ]
+  },
+  {
+    "id": 1,
+    "text": "Customer Sai Gupta submitted KYC at Kolkata Branch.\nAadhaar: 4192 5270 0246, PAN: UREPK2406W, GSTIN: 19UREPK2406W9ZC.\nPhone: +91 82113-61615, UPI: sai.gupta53@ybl, Email: sai_gupta63@testmail.co.in.\nBank Account: 924224799358. Reference: Chennai Office / Invoice Summary.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Sai Gupta"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "4192 5270 0246"
+      },
+      {
+        "type": "PAN",
+        "value": "UREPK2406W"
+      },
+      {
+        "type": "GSTIN",
+        "value": "19UREPK2406W9ZC"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 82113-61615"
+      },
+      {
+        "type": "UPI",
+        "value": "sai.gupta53@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "sai_gupta63@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "924224799358"
+      }
+    ],
+    "hard_negatives": [
+      "Kolkata Branch",
+      "Chennai Office",
+      "Invoice Summary"
+    ]
+  },
+  {
+    "id": 2,
+    "text": "Customer Krishna Reddy submitted KYC at Standard Plan.\nAadhaar: 4115 4732 3778, PAN: PXMAT6984I, GSTIN: 19PXMAT6984I8ZL.\nPhone: +91 91959-39281, UPI: krishna.reddy12@ibl, Email: krishna_reddy10@testmail.co.in.\nBank Account: 716958447377. Reference: Express Delivery / Metro Station.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Krishna Reddy"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "4115 4732 3778"
+      },
+      {
+        "type": "PAN",
+        "value": "PXMAT6984I"
+      },
+      {
+        "type": "GSTIN",
+        "value": "19PXMAT6984I8ZL"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 91959-39281"
+      },
+      {
+        "type": "UPI",
+        "value": "krishna.reddy12@ibl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "krishna_reddy10@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "716958447377"
+      }
+    ],
+    "hard_negatives": [
+      "Standard Plan",
+      "Express Delivery",
+      "Metro Station"
+    ]
+  },
+  {
+    "id": 3,
+    "text": "Customer Ishaan Singh submitted KYC at Chennai Office.\nAadhaar: 9284 5361 8082, PAN: WLIAY3721O, GSTIN: 24WLIAY3721O9ZK.\nPhone: +91 71931-74056, UPI: ishaan.singh70@paytm, Email: ishaan_singh22@testmail.co.in.\nBank Account: 098000648190. Reference: National Highway / Mumbai Depot.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Ishaan Singh"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9284 5361 8082"
+      },
+      {
+        "type": "PAN",
+        "value": "WLIAY3721O"
+      },
+      {
+        "type": "GSTIN",
+        "value": "24WLIAY3721O9ZK"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 71931-74056"
+      },
+      {
+        "type": "UPI",
+        "value": "ishaan.singh70@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "ishaan_singh22@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "098000648190"
+      }
+    ],
+    "hard_negatives": [
+      "Chennai Office",
+      "National Highway",
+      "Mumbai Depot"
+    ]
+  },
+  {
+    "id": 4,
+    "text": "Customer Siddharth Nair submitted KYC at Order Reference.\nAadhaar: 6017 5287 0114, PAN: LOQTI6672V, GSTIN: 07LOQTI6672V4Z1.\nPhone: +91 70958-29163, UPI: siddharth.nair56@paytm, Email: siddharth_nair74@example.in.\nBank Account: 092360061900. Reference: Quarterly Report / Express Delivery.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Siddharth Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "6017 5287 0114"
+      },
+      {
+        "type": "PAN",
+        "value": "LOQTI6672V"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07LOQTI6672V4Z1"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 70958-29163"
+      },
+      {
+        "type": "UPI",
+        "value": "siddharth.nair56@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "siddharth_nair74@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "092360061900"
+      }
+    ],
+    "hard_negatives": [
+      "Order Reference",
+      "Quarterly Report",
+      "Express Delivery"
+    ]
+  },
+  {
+    "id": 5,
+    "text": "Customer Priya Nair submitted KYC at Mumbai Depot.\nAadhaar: 8436 2844 7159, PAN: XXPJX4386U, GSTIN: 29XXPJX4386U9Z5.\nPhone: +91 74310-87314, UPI: priya.nair68@okaxis, Email: priya_nair46@example.in.\nBank Account: 986973754625. Reference: Hyderabad Desk / Support Ticket.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Priya Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8436 2844 7159"
+      },
+      {
+        "type": "PAN",
+        "value": "XXPJX4386U"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29XXPJX4386U9Z5"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 74310-87314"
+      },
+      {
+        "type": "UPI",
+        "value": "priya.nair68@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "priya_nair46@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "986973754625"
+      }
+    ],
+    "hard_negatives": [
+      "Mumbai Depot",
+      "Hyderabad Desk",
+      "Support Ticket"
+    ]
+  },
+  {
+    "id": 6,
+    "text": "Customer Krishna Nair submitted KYC at Standard Plan.\nAadhaar: 8857 4757 8187, PAN: HBSLZ8283B, GSTIN: 06HBSLZ8283B4ZX.\nPhone: +91 76679-47985, UPI: krishna.nair56@okaxis, Email: krishna_nair42@example.in.\nBank Account: 039782311152. Reference: Support Ticket / Quarterly Report.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Krishna Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8857 4757 8187"
+      },
+      {
+        "type": "PAN",
+        "value": "HBSLZ8283B"
+      },
+      {
+        "type": "GSTIN",
+        "value": "06HBSLZ8283B4ZX"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 76679-47985"
+      },
+      {
+        "type": "UPI",
+        "value": "krishna.nair56@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "krishna_nair42@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "039782311152"
+      }
+    ],
+    "hard_negatives": [
+      "Standard Plan",
+      "Support Ticket",
+      "Quarterly Report"
+    ]
+  },
+  {
+    "id": 7,
+    "text": "Customer Aditya Reddy submitted KYC at Jaipur Unit.\nAadhaar: 3144 6105 3244, PAN: FYFLM9866C, GSTIN: 29FYFLM9866C9ZS.\nPhone: +91 63085-36659, UPI: aditya.reddy29@okaxis, Email: aditya_reddy17@example.in.\nBank Account: 030198577269. Reference: Delhi Warehouse / Express Delivery.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Aditya Reddy"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "3144 6105 3244"
+      },
+      {
+        "type": "PAN",
+        "value": "FYFLM9866C"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29FYFLM9866C9ZS"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 63085-36659"
+      },
+      {
+        "type": "UPI",
+        "value": "aditya.reddy29@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "aditya_reddy17@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "030198577269"
+      }
+    ],
+    "hard_negatives": [
+      "Jaipur Unit",
+      "Delhi Warehouse",
+      "Express Delivery"
+    ]
+  },
+  {
+    "id": 8,
+    "text": "Customer Arjun Iyer submitted KYC at Pune Hub.\nAadhaar: 7739 3502 7448, PAN: UYJFP6952E, GSTIN: 07UYJFP6952E6ZZ.\nPhone: +91 96140-90397, UPI: arjun.iyer90@ibl, Email: arjun_iyer35@testmail.co.in.\nBank Account: 543174085202. Reference: Express Delivery / Quarterly Report.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Arjun Iyer"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "7739 3502 7448"
+      },
+      {
+        "type": "PAN",
+        "value": "UYJFP6952E"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07UYJFP6952E6ZZ"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 96140-90397"
+      },
+      {
+        "type": "UPI",
+        "value": "arjun.iyer90@ibl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "arjun_iyer35@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "543174085202"
+      }
+    ],
+    "hard_negatives": [
+      "Pune Hub",
+      "Express Delivery",
+      "Quarterly Report"
+    ]
+  },
+  {
+    "id": 9,
+    "text": "Customer Arjun Sharma submitted KYC at Standard Plan.\nAadhaar: 8084 7622 4305, PAN: ESSTD3880Y, GSTIN: 06ESSTD3880Y3Z4.\nPhone: +91 68418-56015, UPI: arjun.sharma19@okaxis, Email: arjun_sharma22@example.in.\nBank Account: 135271268888. Reference: Jaipur Unit / Express Delivery.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Arjun Sharma"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8084 7622 4305"
+      },
+      {
+        "type": "PAN",
+        "value": "ESSTD3880Y"
+      },
+      {
+        "type": "GSTIN",
+        "value": "06ESSTD3880Y3Z4"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 68418-56015"
+      },
+      {
+        "type": "UPI",
+        "value": "arjun.sharma19@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "arjun_sharma22@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "135271268888"
+      }
+    ],
+    "hard_negatives": [
+      "Standard Plan",
+      "Jaipur Unit",
+      "Express Delivery"
+    ]
+  },
+  {
+    "id": 10,
+    "text": "Customer Arjun Kulkarni submitted KYC at Delhi Warehouse.\nAadhaar: 6469 7922 9893, PAN: HLBAA0117B, GSTIN: 29HLBAA0117B6ZM.\nPhone: +91 77739-57782, UPI: arjun.kulkarni81@okaxis, Email: arjun_kulkarni24@sample.org.\nBank Account: 079438552818. Reference: Kolkata Branch / Mumbai Depot.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Arjun Kulkarni"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "6469 7922 9893"
+      },
+      {
+        "type": "PAN",
+        "value": "HLBAA0117B"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29HLBAA0117B6ZM"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 77739-57782"
+      },
+      {
+        "type": "UPI",
+        "value": "arjun.kulkarni81@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "arjun_kulkarni24@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "079438552818"
+      }
+    ],
+    "hard_negatives": [
+      "Delhi Warehouse",
+      "Kolkata Branch",
+      "Mumbai Depot"
+    ]
+  },
+  {
+    "id": 11,
+    "text": "Customer Krishna Nair submitted KYC at Delhi Warehouse.\nAadhaar: 4655 6726 8091, PAN: TYSHG4869K, GSTIN: 27TYSHG4869K8ZB.\nPhone: +91 73983-39686, UPI: krishna.nair86@ybl, Email: krishna_nair21@example.in.\nBank Account: 259652446571. Reference: Support Ticket / Express Delivery.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Krishna Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "4655 6726 8091"
+      },
+      {
+        "type": "PAN",
+        "value": "TYSHG4869K"
+      },
+      {
+        "type": "GSTIN",
+        "value": "27TYSHG4869K8ZB"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 73983-39686"
+      },
+      {
+        "type": "UPI",
+        "value": "krishna.nair86@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "krishna_nair21@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "259652446571"
+      }
+    ],
+    "hard_negatives": [
+      "Delhi Warehouse",
+      "Support Ticket",
+      "Express Delivery"
+    ]
+  },
+  {
+    "id": 12,
+    "text": "Customer Vivaan Deshmukh submitted KYC at Chennai Office.\nAadhaar: 9336 5051 7427, PAN: WPYTP7802R, GSTIN: 33WPYTP7802R3ZX.\nPhone: +91 78231-95705, UPI: vivaan.deshmukh52@ybl, Email: vivaan_deshmukh26@sample.org.\nBank Account: 628423794071. Reference: Delhi Warehouse / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Vivaan Deshmukh"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9336 5051 7427"
+      },
+      {
+        "type": "PAN",
+        "value": "WPYTP7802R"
+      },
+      {
+        "type": "GSTIN",
+        "value": "33WPYTP7802R3ZX"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 78231-95705"
+      },
+      {
+        "type": "UPI",
+        "value": "vivaan.deshmukh52@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "vivaan_deshmukh26@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "628423794071"
+      }
+    ],
+    "hard_negatives": [
+      "Chennai Office",
+      "Delhi Warehouse",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 13,
+    "text": "Customer Sai Deshmukh submitted KYC at Express Delivery.\nAadhaar: 6895 5043 7589, PAN: ATZJG1399C, GSTIN: 07ATZJG1399C1ZN.\nPhone: +91 67000-62513, UPI: sai.deshmukh71@ibl, Email: sai_deshmukh97@sample.org.\nBank Account: 940526106310. Reference: Order Reference / Chennai Office.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Sai Deshmukh"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "6895 5043 7589"
+      },
+      {
+        "type": "PAN",
+        "value": "ATZJG1399C"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07ATZJG1399C1ZN"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 67000-62513"
+      },
+      {
+        "type": "UPI",
+        "value": "sai.deshmukh71@ibl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "sai_deshmukh97@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "940526106310"
+      }
+    ],
+    "hard_negatives": [
+      "Express Delivery",
+      "Order Reference",
+      "Chennai Office"
+    ]
+  },
+  {
+    "id": 14,
+    "text": "Customer Arjun Nair submitted KYC at Quarterly Report.\nAadhaar: 8913 1743 6553, PAN: MLQCX7539G, GSTIN: 07MLQCX7539G3ZM.\nPhone: +91 88635-23226, UPI: arjun.nair60@okicici, Email: arjun_nair18@example.in.\nBank Account: 220841613342. Reference: Kolkata Branch / Metro Station.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Arjun Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8913 1743 6553"
+      },
+      {
+        "type": "PAN",
+        "value": "MLQCX7539G"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07MLQCX7539G3ZM"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 88635-23226"
+      },
+      {
+        "type": "UPI",
+        "value": "arjun.nair60@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "arjun_nair18@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "220841613342"
+      }
+    ],
+    "hard_negatives": [
+      "Quarterly Report",
+      "Kolkata Branch",
+      "Metro Station"
+    ]
+  },
+  {
+    "id": 15,
+    "text": "Customer Priya Iyer submitted KYC at Bengaluru Center.\nAadhaar: 9742 4228 5592, PAN: OGLCH4770C, GSTIN: 27OGLCH4770C5ZP.\nPhone: +91 90650-14198, UPI: priya.iyer72@okicici, Email: priya_iyer31@example.in.\nBank Account: 113511694013. Reference: Quarterly Report / Order Reference.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Priya Iyer"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9742 4228 5592"
+      },
+      {
+        "type": "PAN",
+        "value": "OGLCH4770C"
+      },
+      {
+        "type": "GSTIN",
+        "value": "27OGLCH4770C5ZP"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 90650-14198"
+      },
+      {
+        "type": "UPI",
+        "value": "priya.iyer72@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "priya_iyer31@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "113511694013"
+      }
+    ],
+    "hard_negatives": [
+      "Bengaluru Center",
+      "Quarterly Report",
+      "Order Reference"
+    ]
+  },
+  {
+    "id": 16,
+    "text": "Customer Rohan Kulkarni submitted KYC at Pune Hub.\nAadhaar: 8947 9037 2304, PAN: SWHLI1112E, GSTIN: 06SWHLI1112E3ZW.\nPhone: +91 70671-82217, UPI: rohan.kulkarni75@ybl, Email: rohan_kulkarni94@example.in.\nBank Account: 787504470347. Reference: Express Delivery / Hyderabad Desk.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Rohan Kulkarni"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8947 9037 2304"
+      },
+      {
+        "type": "PAN",
+        "value": "SWHLI1112E"
+      },
+      {
+        "type": "GSTIN",
+        "value": "06SWHLI1112E3ZW"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 70671-82217"
+      },
+      {
+        "type": "UPI",
+        "value": "rohan.kulkarni75@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "rohan_kulkarni94@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "787504470347"
+      }
+    ],
+    "hard_negatives": [
+      "Pune Hub",
+      "Express Delivery",
+      "Hyderabad Desk"
+    ]
+  },
+  {
+    "id": 17,
+    "text": "Customer Diya Bhat submitted KYC at Pune Hub.\nAadhaar: 3643 6731 2641, PAN: WWHJW6312V, GSTIN: 33WWHJW6312V6Z7.\nPhone: +91 74557-87522, UPI: diya.bhat58@okicici, Email: diya_bhat95@example.in.\nBank Account: 275183852290. Reference: Support Ticket / Express Delivery.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Diya Bhat"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "3643 6731 2641"
+      },
+      {
+        "type": "PAN",
+        "value": "WWHJW6312V"
+      },
+      {
+        "type": "GSTIN",
+        "value": "33WWHJW6312V6Z7"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 74557-87522"
+      },
+      {
+        "type": "UPI",
+        "value": "diya.bhat58@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "diya_bhat95@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "275183852290"
+      }
+    ],
+    "hard_negatives": [
+      "Pune Hub",
+      "Support Ticket",
+      "Express Delivery"
+    ]
+  },
+  {
+    "id": 18,
+    "text": "Customer Aarav Rao submitted KYC at Order Reference.\nAadhaar: 2998 8050 1322, PAN: AHNFT4673W, GSTIN: 33AHNFT4673W9ZD.\nPhone: +91 79885-48092, UPI: aarav.rao93@ybl, Email: aarav_rao48@example.in.\nBank Account: 857047102583. Reference: Standard Plan / National Highway.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Aarav Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "2998 8050 1322"
+      },
+      {
+        "type": "PAN",
+        "value": "AHNFT4673W"
+      },
+      {
+        "type": "GSTIN",
+        "value": "33AHNFT4673W9ZD"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 79885-48092"
+      },
+      {
+        "type": "UPI",
+        "value": "aarav.rao93@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "aarav_rao48@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "857047102583"
+      }
+    ],
+    "hard_negatives": [
+      "Order Reference",
+      "Standard Plan",
+      "National Highway"
+    ]
+  },
+  {
+    "id": 19,
+    "text": "Customer Aditya Kulkarni submitted KYC at Delhi Warehouse.\nAadhaar: 7737 0587 1955, PAN: XLSCA9069Y, GSTIN: 24XLSCA9069Y5ZS.\nPhone: +91 75350-65757, UPI: aditya.kulkarni53@paytm, Email: aditya_kulkarni21@testmail.co.in.\nBank Account: 132905226067. Reference: Quarterly Report / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Aditya Kulkarni"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "7737 0587 1955"
+      },
+      {
+        "type": "PAN",
+        "value": "XLSCA9069Y"
+      },
+      {
+        "type": "GSTIN",
+        "value": "24XLSCA9069Y5ZS"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 75350-65757"
+      },
+      {
+        "type": "UPI",
+        "value": "aditya.kulkarni53@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "aditya_kulkarni21@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "132905226067"
+      }
+    ],
+    "hard_negatives": [
+      "Delhi Warehouse",
+      "Quarterly Report",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 20,
+    "text": "Customer Aarav Joshi submitted KYC at Quarterly Report.\nAadhaar: 7608 3173 8772, PAN: UNSAP4833S, GSTIN: 29UNSAP4833S1Z0.\nPhone: +91 68735-37604, UPI: aarav.joshi14@okicici, Email: aarav_joshi97@testmail.co.in.\nBank Account: 901502826249. Reference: Support Ticket / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Aarav Joshi"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "7608 3173 8772"
+      },
+      {
+        "type": "PAN",
+        "value": "UNSAP4833S"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29UNSAP4833S1Z0"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 68735-37604"
+      },
+      {
+        "type": "UPI",
+        "value": "aarav.joshi14@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "aarav_joshi97@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "901502826249"
+      }
+    ],
+    "hard_negatives": [
+      "Quarterly Report",
+      "Support Ticket",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 21,
+    "text": "Customer Tanvi Singh submitted KYC at Jaipur Unit.\nAadhaar: 6834 4190 7073, PAN: HVPFF1836W, GSTIN: 27HVPFF1836W2ZY.\nPhone: +91 70737-66898, UPI: tanvi.singh13@paytm, Email: tanvi_singh36@sample.org.\nBank Account: 705710482880. Reference: Mumbai Depot / Express Delivery.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Tanvi Singh"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "6834 4190 7073"
+      },
+      {
+        "type": "PAN",
+        "value": "HVPFF1836W"
+      },
+      {
+        "type": "GSTIN",
+        "value": "27HVPFF1836W2ZY"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 70737-66898"
+      },
+      {
+        "type": "UPI",
+        "value": "tanvi.singh13@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "tanvi_singh36@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "705710482880"
+      }
+    ],
+    "hard_negatives": [
+      "Jaipur Unit",
+      "Mumbai Depot",
+      "Express Delivery"
+    ]
+  },
+  {
+    "id": 22,
+    "text": "Customer Tanvi Rao submitted KYC at Order Reference.\nAadhaar: 2565 9866 8150, PAN: ECNFP1471F, GSTIN: 29ECNFP1471F9ZL.\nPhone: +91 83502-77758, UPI: tanvi.rao79@okicici, Email: tanvi_rao23@sample.org.\nBank Account: 151884181747. Reference: Delhi Warehouse / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Tanvi Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "2565 9866 8150"
+      },
+      {
+        "type": "PAN",
+        "value": "ECNFP1471F"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29ECNFP1471F9ZL"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 83502-77758"
+      },
+      {
+        "type": "UPI",
+        "value": "tanvi.rao79@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "tanvi_rao23@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "151884181747"
+      }
+    ],
+    "hard_negatives": [
+      "Order Reference",
+      "Delhi Warehouse",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 23,
+    "text": "Customer Ishaan Nair submitted KYC at Standard Plan.\nAadhaar: 3507 2842 0863, PAN: LIKFD5334H, GSTIN: 27LIKFD5334H1ZM.\nPhone: +91 96104-46737, UPI: ishaan.nair86@paytm, Email: ishaan_nair28@testmail.co.in.\nBank Account: 481493166384. Reference: Quarterly Report / Jaipur Unit.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Ishaan Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "3507 2842 0863"
+      },
+      {
+        "type": "PAN",
+        "value": "LIKFD5334H"
+      },
+      {
+        "type": "GSTIN",
+        "value": "27LIKFD5334H1ZM"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 96104-46737"
+      },
+      {
+        "type": "UPI",
+        "value": "ishaan.nair86@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "ishaan_nair28@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "481493166384"
+      }
+    ],
+    "hard_negatives": [
+      "Standard Plan",
+      "Quarterly Report",
+      "Jaipur Unit"
+    ]
+  },
+  {
+    "id": 24,
+    "text": "Customer Kavya Joshi submitted KYC at Chennai Office.\nAadhaar: 4572 6680 2245, PAN: LXATZ3225W, GSTIN: 07LXATZ3225W4ZX.\nPhone: +91 70252-38506, UPI: kavya.joshi12@okaxis, Email: kavya_joshi73@sample.org.\nBank Account: 711543746592. Reference: Kolkata Branch / Mumbai Depot.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Kavya Joshi"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "4572 6680 2245"
+      },
+      {
+        "type": "PAN",
+        "value": "LXATZ3225W"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07LXATZ3225W4ZX"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 70252-38506"
+      },
+      {
+        "type": "UPI",
+        "value": "kavya.joshi12@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "kavya_joshi73@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "711543746592"
+      }
+    ],
+    "hard_negatives": [
+      "Chennai Office",
+      "Kolkata Branch",
+      "Mumbai Depot"
+    ]
+  },
+  {
+    "id": 25,
+    "text": "Customer Vihaan Menon submitted KYC at Hyderabad Desk.\nAadhaar: 8920 8731 1449, PAN: UQLAL6437F, GSTIN: 33UQLAL6437F1Z3.\nPhone: +91 74472-98044, UPI: vihaan.menon21@ibl, Email: vihaan_menon65@sample.org.\nBank Account: 539115222664. Reference: Delhi Warehouse / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Vihaan Menon"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8920 8731 1449"
+      },
+      {
+        "type": "PAN",
+        "value": "UQLAL6437F"
+      },
+      {
+        "type": "GSTIN",
+        "value": "33UQLAL6437F1Z3"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 74472-98044"
+      },
+      {
+        "type": "UPI",
+        "value": "vihaan.menon21@ibl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "vihaan_menon65@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "539115222664"
+      }
+    ],
+    "hard_negatives": [
+      "Hyderabad Desk",
+      "Delhi Warehouse",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 26,
+    "text": "Customer Saanvi Singh submitted KYC at Jaipur Unit.\nAadhaar: 9706 5117 9223, PAN: NLJHI1136Y, GSTIN: 33NLJHI1136Y4ZJ.\nPhone: +91 71024-90001, UPI: saanvi.singh11@okicici, Email: saanvi_singh83@example.in.\nBank Account: 102582445333. Reference: Kolkata Branch / Standard Plan.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Saanvi Singh"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9706 5117 9223"
+      },
+      {
+        "type": "PAN",
+        "value": "NLJHI1136Y"
+      },
+      {
+        "type": "GSTIN",
+        "value": "33NLJHI1136Y4ZJ"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 71024-90001"
+      },
+      {
+        "type": "UPI",
+        "value": "saanvi.singh11@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "saanvi_singh83@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "102582445333"
+      }
+    ],
+    "hard_negatives": [
+      "Jaipur Unit",
+      "Kolkata Branch",
+      "Standard Plan"
+    ]
+  },
+  {
+    "id": 27,
+    "text": "Customer Kiara Iyer submitted KYC at Quarterly Report.\nAadhaar: 4712 0417 7207, PAN: EMDBK6914G, GSTIN: 29EMDBK6914G4ZK.\nPhone: +91 91148-25293, UPI: kiara.iyer38@ibl, Email: kiara_iyer17@example.in.\nBank Account: 721366769594. Reference: Standard Plan / Invoice Summary.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Kiara Iyer"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "4712 0417 7207"
+      },
+      {
+        "type": "PAN",
+        "value": "EMDBK6914G"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29EMDBK6914G4ZK"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 91148-25293"
+      },
+      {
+        "type": "UPI",
+        "value": "kiara.iyer38@ibl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "kiara_iyer17@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "721366769594"
+      }
+    ],
+    "hard_negatives": [
+      "Quarterly Report",
+      "Standard Plan",
+      "Invoice Summary"
+    ]
+  },
+  {
+    "id": 28,
+    "text": "Customer Sai Mehta submitted KYC at Order Reference.\nAadhaar: 8437 3650 4395, PAN: IYPAA0068B, GSTIN: 19IYPAA0068B7Z7.\nPhone: +91 69514-00006, UPI: sai.mehta62@paytm, Email: sai_mehta16@testmail.co.in.\nBank Account: 132313795300. Reference: Standard Plan / Metro Station.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Sai Mehta"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8437 3650 4395"
+      },
+      {
+        "type": "PAN",
+        "value": "IYPAA0068B"
+      },
+      {
+        "type": "GSTIN",
+        "value": "19IYPAA0068B7Z7"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 69514-00006"
+      },
+      {
+        "type": "UPI",
+        "value": "sai.mehta62@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "sai_mehta16@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "132313795300"
+      }
+    ],
+    "hard_negatives": [
+      "Order Reference",
+      "Standard Plan",
+      "Metro Station"
+    ]
+  },
+  {
+    "id": 29,
+    "text": "Customer Nikhil Rao submitted KYC at Pune Hub.\nAadhaar: 7892 4040 9103, PAN: UQECQ7569M, GSTIN: 24UQECQ7569M4Z7.\nPhone: +91 86774-92697, UPI: nikhil.rao40@paytm, Email: nikhil_rao71@example.in.\nBank Account: 118477888294. Reference: National Highway / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Nikhil Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "7892 4040 9103"
+      },
+      {
+        "type": "PAN",
+        "value": "UQECQ7569M"
+      },
+      {
+        "type": "GSTIN",
+        "value": "24UQECQ7569M4Z7"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 86774-92697"
+      },
+      {
+        "type": "UPI",
+        "value": "nikhil.rao40@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "nikhil_rao71@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "118477888294"
+      }
+    ],
+    "hard_negatives": [
+      "Pune Hub",
+      "National Highway",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 30,
+    "text": "Customer Rohan Nair submitted KYC at Express Delivery.\nAadhaar: 2023 0814 6170, PAN: YXYLM0881E, GSTIN: 07YXYLM0881E6ZG.\nPhone: +91 81506-43240, UPI: rohan.nair47@paytm, Email: rohan_nair46@sample.org.\nBank Account: 736307822535. Reference: Standard Plan / Metro Station.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Rohan Nair"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "2023 0814 6170"
+      },
+      {
+        "type": "PAN",
+        "value": "YXYLM0881E"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07YXYLM0881E6ZG"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 81506-43240"
+      },
+      {
+        "type": "UPI",
+        "value": "rohan.nair47@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "rohan_nair46@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "736307822535"
+      }
+    ],
+    "hard_negatives": [
+      "Express Delivery",
+      "Standard Plan",
+      "Metro Station"
+    ]
+  },
+  {
+    "id": 31,
+    "text": "Customer Nikhil Joshi submitted KYC at Chennai Office.\nAadhaar: 9906 2147 4138, PAN: KPYCY4464G, GSTIN: 07KPYCY4464G2ZE.\nPhone: +91 94520-62534, UPI: nikhil.joshi12@okicici, Email: nikhil_joshi61@example.in.\nBank Account: 148132125759. Reference: Pune Hub / Invoice Summary.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Nikhil Joshi"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9906 2147 4138"
+      },
+      {
+        "type": "PAN",
+        "value": "KPYCY4464G"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07KPYCY4464G2ZE"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 94520-62534"
+      },
+      {
+        "type": "UPI",
+        "value": "nikhil.joshi12@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "nikhil_joshi61@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "148132125759"
+      }
+    ],
+    "hard_negatives": [
+      "Chennai Office",
+      "Pune Hub",
+      "Invoice Summary"
+    ]
+  },
+  {
+    "id": 32,
+    "text": "Customer Kavya Joshi submitted KYC at National Highway.\nAadhaar: 5900 9082 6522, PAN: RFNAL9858R, GSTIN: 29RFNAL9858R9Z4.\nPhone: +91 92286-81080, UPI: kavya.joshi17@okicici, Email: kavya_joshi22@sample.org.\nBank Account: 520139629879. Reference: Invoice Summary / Bengaluru Center.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Kavya Joshi"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "5900 9082 6522"
+      },
+      {
+        "type": "PAN",
+        "value": "RFNAL9858R"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29RFNAL9858R9Z4"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 92286-81080"
+      },
+      {
+        "type": "UPI",
+        "value": "kavya.joshi17@okicici"
+      },
+      {
+        "type": "EMAIL",
+        "value": "kavya_joshi22@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "520139629879"
+      }
+    ],
+    "hard_negatives": [
+      "National Highway",
+      "Invoice Summary",
+      "Bengaluru Center"
+    ]
+  },
+  {
+    "id": 33,
+    "text": "Customer Meera Sharma submitted KYC at Invoice Summary.\nAadhaar: 3801 7137 2154, PAN: JFKGC6830G, GSTIN: 29JFKGC6830G9ZH.\nPhone: +91 93161-73983, UPI: meera.sharma67@okaxis, Email: meera_sharma42@sample.org.\nBank Account: 744406368825. Reference: Support Ticket / Order Reference.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Meera Sharma"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "3801 7137 2154"
+      },
+      {
+        "type": "PAN",
+        "value": "JFKGC6830G"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29JFKGC6830G9ZH"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 93161-73983"
+      },
+      {
+        "type": "UPI",
+        "value": "meera.sharma67@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "meera_sharma42@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "744406368825"
+      }
+    ],
+    "hard_negatives": [
+      "Invoice Summary",
+      "Support Ticket",
+      "Order Reference"
+    ]
+  },
+  {
+    "id": 34,
+    "text": "Customer Ayaan Menon submitted KYC at Kolkata Branch.\nAadhaar: 9711 1825 4314, PAN: KEPPF3347M, GSTIN: 24KEPPF3347M9ZQ.\nPhone: +91 72481-46030, UPI: ayaan.menon60@okaxis, Email: ayaan_menon69@sample.org.\nBank Account: 337777586271. Reference: Standard Plan / Hyderabad Desk.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Ayaan Menon"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9711 1825 4314"
+      },
+      {
+        "type": "PAN",
+        "value": "KEPPF3347M"
+      },
+      {
+        "type": "GSTIN",
+        "value": "24KEPPF3347M9ZQ"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 72481-46030"
+      },
+      {
+        "type": "UPI",
+        "value": "ayaan.menon60@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "ayaan_menon69@sample.org"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "337777586271"
+      }
+    ],
+    "hard_negatives": [
+      "Kolkata Branch",
+      "Standard Plan",
+      "Hyderabad Desk"
+    ]
+  },
+  {
+    "id": 35,
+    "text": "Customer Aarav Verma submitted KYC at Jaipur Unit.\nAadhaar: 8683 7121 2623, PAN: CRZAJ0430T, GSTIN: 07CRZAJ0430T9ZK.\nPhone: +91 65553-96183, UPI: aarav.verma44@paytm, Email: aarav_verma86@example.in.\nBank Account: 841102035893. Reference: Chennai Office / National Highway.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Aarav Verma"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8683 7121 2623"
+      },
+      {
+        "type": "PAN",
+        "value": "CRZAJ0430T"
+      },
+      {
+        "type": "GSTIN",
+        "value": "07CRZAJ0430T9ZK"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 65553-96183"
+      },
+      {
+        "type": "UPI",
+        "value": "aarav.verma44@paytm"
+      },
+      {
+        "type": "EMAIL",
+        "value": "aarav_verma86@example.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "841102035893"
+      }
+    ],
+    "hard_negatives": [
+      "Jaipur Unit",
+      "Chennai Office",
+      "National Highway"
+    ]
+  },
+  {
+    "id": 36,
+    "text": "Customer Kavya Rao submitted KYC at Hyderabad Desk.\nAadhaar: 9179 8750 4700, PAN: JGDTX3288F, GSTIN: 27JGDTX3288F2ZH.\nPhone: +91 77242-56043, UPI: kavya.rao16@ybl, Email: kavya_rao32@testmail.co.in.\nBank Account: 477319673763. Reference: Support Ticket / Kolkata Branch.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Kavya Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "9179 8750 4700"
+      },
+      {
+        "type": "PAN",
+        "value": "JGDTX3288F"
+      },
+      {
+        "type": "GSTIN",
+        "value": "27JGDTX3288F2ZH"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 77242-56043"
+      },
+      {
+        "type": "UPI",
+        "value": "kavya.rao16@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "kavya_rao32@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "477319673763"
+      }
+    ],
+    "hard_negatives": [
+      "Hyderabad Desk",
+      "Support Ticket",
+      "Kolkata Branch"
+    ]
+  },
+  {
+    "id": 37,
+    "text": "Customer Priya Gupta submitted KYC at Pune Hub.\nAadhaar: 4018 4108 1713, PAN: VKNPQ4000Q, GSTIN: 29VKNPQ4000Q7ZT.\nPhone: +91 88939-26856, UPI: priya.gupta28@okaxis, Email: priya_gupta48@testmail.co.in.\nBank Account: 970910401435. Reference: National Highway / Jaipur Unit.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Priya Gupta"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "4018 4108 1713"
+      },
+      {
+        "type": "PAN",
+        "value": "VKNPQ4000Q"
+      },
+      {
+        "type": "GSTIN",
+        "value": "29VKNPQ4000Q7ZT"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 88939-26856"
+      },
+      {
+        "type": "UPI",
+        "value": "priya.gupta28@okaxis"
+      },
+      {
+        "type": "EMAIL",
+        "value": "priya_gupta48@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "970910401435"
+      }
+    ],
+    "hard_negatives": [
+      "Pune Hub",
+      "National Highway",
+      "Jaipur Unit"
+    ]
+  },
+  {
+    "id": 38,
+    "text": "Customer Ayaan Rao submitted KYC at Metro Station.\nAadhaar: 8463 9887 0621, PAN: YCCPD2712L, GSTIN: 36YCCPD2712L8Z2.\nPhone: +91 98750-16432, UPI: ayaan.rao26@ybl, Email: ayaan_rao54@testmail.co.in.\nBank Account: 621872058482. Reference: Kolkata Branch / Quarterly Report.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Ayaan Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8463 9887 0621"
+      },
+      {
+        "type": "PAN",
+        "value": "YCCPD2712L"
+      },
+      {
+        "type": "GSTIN",
+        "value": "36YCCPD2712L8Z2"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 98750-16432"
+      },
+      {
+        "type": "UPI",
+        "value": "ayaan.rao26@ybl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "ayaan_rao54@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "621872058482"
+      }
+    ],
+    "hard_negatives": [
+      "Metro Station",
+      "Kolkata Branch",
+      "Quarterly Report"
+    ]
+  },
+  {
+    "id": 39,
+    "text": "Customer Aditya Rao submitted KYC at Hyderabad Desk.\nAadhaar: 8558 5084 1498, PAN: SORAQ8181I, GSTIN: 27SORAQ8181I3ZD.\nPhone: +91 61868-71677, UPI: aditya.rao58@ibl, Email: aditya_rao82@testmail.co.in.\nBank Account: 920382481736. Reference: Jaipur Unit / Order Reference.",
+    "pii": [
+      {
+        "type": "PERSON",
+        "value": "Aditya Rao"
+      },
+      {
+        "type": "AADHAAR",
+        "value": "8558 5084 1498"
+      },
+      {
+        "type": "PAN",
+        "value": "SORAQ8181I"
+      },
+      {
+        "type": "GSTIN",
+        "value": "27SORAQ8181I3ZD"
+      },
+      {
+        "type": "PHONE",
+        "value": "+91 61868-71677"
+      },
+      {
+        "type": "UPI",
+        "value": "aditya.rao58@ibl"
+      },
+      {
+        "type": "EMAIL",
+        "value": "aditya_rao82@testmail.co.in"
+      },
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "920382481736"
+      }
+    ],
+    "hard_negatives": [
+      "Hyderabad Desk",
+      "Jaipur Unit",
+      "Order Reference"
+    ]
+  }
+]

@@ -9,7 +9,7 @@ from app.detection.recognizers._base import find_regex_candidates
 from app.detection.validators import is_valid_indian_mobile
 
 _PATTERN = re.compile(
-    r"(?<![0-9A-Za-z+])(?:\+91[ -]?|91[ -]?|0)?[6-9][0-9]{4}[ -]?[0-9]{5}(?![0-9A-Za-z])"
+    r"(?<![0-9A-Za-z+])(?:\+91[ -]?|91[ -]?|0)?(?:[6-9][0-9]{4}[ -]?[0-9]{5}|[6-9][0-9]{3}[ -][0-9]{3}[ -][0-9]{3}|[6-9][0-9]{2}[ -][0-9]{3}[ -][0-9]{4})(?![0-9A-Za-z])"
 )
 
 

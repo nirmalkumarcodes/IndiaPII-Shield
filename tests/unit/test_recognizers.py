@@ -106,6 +106,27 @@ def test_phone_recognizer_formats_and_non_collision_with_aadhaar() -> None:
     assert PhoneRecognizer().find("Ref AWB9000000000 and 5000000000") == []
 
 
+def test_phone_space_grouped_variants() -> None:
+    hits_433 = PhoneRecognizer().find("Call 9876 543 210 now")
+    assert len(hits_433) == 1
+    assert hits_433[0].entity_type == "PHONE"
+    hits_55 = PhoneRecognizer().find("Call 98765 43210 now")
+    assert len(hits_55) == 1
+    assert hits_55[0].entity_type == "PHONE"
+
+
+def test_ner_rejects_numeric_person_false_positive() -> None:
+    from app.detection.ner import NerRecognizer, RawNerSpan
+
+    def fake_predictor(text: str) -> list[RawNerSpan]:
+        idx = text.index("482913746582")
+        return [RawNerSpan(start=idx, end=idx + 12, label="PERSON", score=0.9)]
+
+    rec = NerRecognizer(predictor=fake_predictor)
+    hits = rec.find("Your shipment Order ID 482913746582 is scheduled for delivery tomorrow.")
+    assert hits == []
+
+
 def test_custom_config_overrides_confidence_and_keywords() -> None:
     custom_rules = dict(DEFAULT_DETECTION_CONFIG.rules)
     custom_rules["PAN"] = RecognizerRuleConfig(

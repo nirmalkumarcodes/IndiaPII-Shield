@@ -207,8 +207,11 @@ class NerRecognizer:
             if span.start < 0 or span.end <= span.start or span.end > len(text):
                 continue
             surface = text[span.start : span.end].strip().upper()
-            if mapped == "PERSON" and surface in _PERSON_LABEL_STOPWORDS:
-                continue
+            if mapped == "PERSON":
+                if surface in _PERSON_LABEL_STOPWORDS:
+                    continue
+                if any(ch.isdigit() for ch in surface) or not any(ch.isalpha() for ch in surface):
+                    continue
 
             if mapped == "ORG":
                 confidence = min(span.score, self.org_confidence)

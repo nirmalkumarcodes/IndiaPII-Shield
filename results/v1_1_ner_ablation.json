@@ -1,0 +1,41 @@
+{
+  "seed": 99991,
+  "configs": [
+    {
+      "config": "Config A (NER_CUE_GATING=true)",
+      "cue_gating": true,
+      "person_caught": 31,
+      "person_total": 40,
+      "person_recall": 0.775,
+      "structured_caught": 280,
+      "structured_total": 280,
+      "structured_recall": 1.0,
+      "overall_caught": 311,
+      "overall_total": 320,
+      "overall_recall": 0.9719,
+      "hard_neg_overmasked": 40,
+      "hard_neg_total": 120,
+      "over_masking_rate": 0.3333,
+      "p50_ms": 11.02,
+      "p95_ms": 24.53
+    },
+    {
+      "config": "Config B (NER_CUE_GATING=false)",
+      "cue_gating": false,
+      "person_caught": 31,
+      "person_total": 40,
+      "person_recall": 0.775,
+      "structured_caught": 280,
+      "structured_total": 280,
+      "structured_recall": 1.0,
+      "overall_caught": 311,
+      "overall_total": 320,
+      "overall_recall": 0.9719,
+      "hard_neg_overmasked": 40,
+      "hard_neg_total": 120,
+      "over_masking_rate": 0.3333,
+      "p50_ms": 8.63,
+      "p95_ms": 14.49
+    }
+  ]
+}

@@ -50,7 +50,7 @@ def sanitize_text(
     policy: PolicyConfig = request.app.state.policy
     vault: Vault = request.app.state.vault
 
-    candidates = detect(payload.text, use_ner=False)
+    candidates = detect(payload.text, use_ner=True)
     session_secret = vault.get_token_hmac_key(payload.session_id, tenant_id=auth.tenant_id)
     try:
         res = apply_policy(

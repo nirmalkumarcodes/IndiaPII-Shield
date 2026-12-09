@@ -1,0 +1,26 @@
+{
+  "person_recall": {
+    "caught": 33,
+    "total": 40,
+    "pct": 82.5
+  },
+  "structured_recall": {
+    "caught": 280,
+    "total": 280,
+    "pct": 100.0
+  },
+  "overall_recall": {
+    "caught": 313,
+    "total": 320,
+    "pct": 97.81
+  },
+  "over_masking_rate": {
+    "masked": 11,
+    "total": 120,
+    "pct": 9.17
+  },
+  "latency_ms": {
+    "p50": 8.51,
+    "p95": 15.11
+  }
+}

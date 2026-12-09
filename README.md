@@ -1,5 +1,25 @@
 # IndiaPII Shield
 
+## 2-Line Python Quickstart (`v1.2.0` Zero-Server SDK)
+
+```python
+from openai import OpenAI
+from indiapii_shield import ShieldClient
+
+client = ShieldClient(OpenAI())  # wraps OpenAI, Groq, or Ollama in-process with AES-256-GCM
+resp = client.chat.completions.create(model="gpt-4o-mini", messages=[{"role": "user", "content": "My PAN is ABCPK1234F"}])
+```
+
+For direct in-process sanitization, `sanitize(text)` returns a `SanitizeResult` with `.text`, `.entities` (counts per entity type), and `.tokens` (generated `<TYPE_xxxxxxxx>` tokens).
+
+```bash
+pip install indiapii-shield          # lightweight SDK + CLI (`indiapii sanitize "..."`)
+pip install "indiapii-shield[ner]"   # + spaCy PERSON NER
+pip install "indiapii-shield[server]"# + FastAPI proxy, Postgres, Redis, Qdrant
+```
+
+---
+
 A backend **PII firewall for LLM applications, RAG pipelines, and AI agents**, built for Indian personal identifiers (Aadhaar, Aadhaar VID, PAN, GSTIN, IFSC, UPI ID, Indian mobile, bank account, card number, DOB, PIN code, voter ID, passport, vehicle registration) plus multilingual NER (`PERSON`, `LOCATION`, `ORG`).
 
 ---
@@ -103,4 +123,7 @@ A PII firewall for LLM and RAG pipelines, built around Indian identifiers and th
 - **Container hardening:** Docker/Compose stack statically reviewed (pinned `python:3.12.8-slim-bookworm`, non-root `appuser`, `cap_drop: [ALL]`, internal-only Redis/Postgres); CI smoke test added in `v1.1`.
 
 ### Known Limits
-Title-less Indian person names without honorific prefixes (`0/40` on held-out), punctuation-split phone numbers, and base64-encoded payloads. **Next step (`v1.1`):** NER gating ablation and Indic-language NER integration.
+- **Lowercase non-capitalized names** (e.g., `arun sharma`): `en_core_web_sm` relies on capitalization cues.
+- **Newline-split / dot-separated phone numbers** (e.g., `98765-\n43210`, `98765.43210`).
+- **Spelled-out numbers** (e.g., `nine eight seven`) and **base64-encoded payloads**.
+- **`IFSC` allowed by default policy** (intentional design decision; configurable per tenant).

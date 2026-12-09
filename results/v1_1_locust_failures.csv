@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,04_ingestion_throughput,"CatchResponseError('Unexpected status 403: {""detail"":""Permission \'documents\' required""}')",1820,2026-12-08T16:21:28Z,2026-12-08T16:23:26Z
