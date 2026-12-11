@@ -1,129 +1,104 @@
+<div align="center">
+
 # IndiaPII Shield
 
-## 2-Line Python Quickstart (`v1.2.0` Zero-Server SDK)
+**A DPDP-aligned PII firewall and zero-server Python SDK for LLM apps, RAG pipelines, and AI agents handling Indian personal data.**
+
+[![PyPI](https://img.shields.io/pypi/v/indiapii-shield?label=PyPI&color=blue)](https://pypi.org/project/indiapii-shield/)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![CI](https://github.com/nirmalkumarcodes/IndiaPII-Shield/actions/workflows/ci.yml/badge.svg)](https://github.com/nirmalkumarcodes/IndiaPII-Shield/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+
+</div>
+
+---
+
+## 30-Second Quickstart
+
+Install the lightweight SDK and CLI:
+
+```bash
+pip install indiapii-shield
+```
+
+### Python SDK (Zero-Server, In-Process)
+
+Wrap any OpenAI-compatible client (`OpenAI`, `Groq`, `Ollama`). Sensitive identifiers are replaced with typed tokens outbound and restored locally via an `AES-256-GCM` session vault on the way back:
 
 ```python
 from openai import OpenAI
 from indiapii_shield import ShieldClient
 
-client = ShieldClient(OpenAI())  # wraps OpenAI, Groq, or Ollama in-process with AES-256-GCM
+client = ShieldClient(OpenAI(api_key="..."))  # Outbound redaction + local AES-256-GCM restoration
 resp = client.chat.completions.create(model="gpt-4o-mini", messages=[{"role": "user", "content": "My PAN is ABCPK1234F"}])
 ```
 
-For direct in-process sanitization, `sanitize(text)` returns a `SanitizeResult` with `.text`, `.entities` (counts per entity type), and `.tokens` (generated `<TYPE_xxxxxxxx>` tokens).
+### CLI
 
 ```bash
-pip install indiapii-shield          # lightweight SDK + CLI (`indiapii sanitize "..."`)
-pip install "indiapii-shield[ner]"   # + spaCy PERSON NER
-pip install "indiapii-shield[server]"# + FastAPI proxy, Postgres, Redis, Qdrant
+indiapii sanitize "Hi, I'm Ramesh Kumar, PAN ABCPK1234F, phone +91 98765-43210." --no-ner
 ```
 
 ---
 
-A backend **PII firewall for LLM applications, RAG pipelines, and AI agents**, built for Indian personal identifiers (Aadhaar, Aadhaar VID, PAN, GSTIN, IFSC, UPI ID, Indian mobile, bank account, card number, DOB, PIN code, voter ID, passport, vehicle registration) plus multilingual NER (`PERSON`, `LOCATION`, `ORG`).
-
----
-
-## Architecture
+## Architecture & Data Flow
 
 ```text
-Client / Agent / RAG App
-  └─► FastAPI Gateway (HMAC-SHA256 API-Key Auth, 413 Payload Limit, Fixed-Window Redis Rate Limiter)
-        ├─► Detection Engine (Character-level NFKC + Indic Digit Normalizer -> Regex + Checksum Validators -> Cue-Gated/Batched NER -> Overlap Resolver)
-        ├─► Policy & Vault (YAML/Pydantic Policy -> AES-256-GCM Envelope-Encrypted Redis Vault, Per-Session DEK + HKDF Token HMAC, `/v1/detokenize`)
-        ├─► OpenAI-Compatible Proxy (/v1/chat/completions, Mock/httpx Provider, Retries, Circuit Breaker, SSE StreamTokenBuffer)
-        ├─► Sanitized RAG Ingestion (ARQ Worker, PDF/DOCX/CSV/TXT + Tesseract OCR, Sanitize-Before-Chunk, Qdrant Per-Tenant Collections)
-        └─► Tamper-Evident Audit Log (PostgreSQL + pg_advisory_xact_lock, Keyed HMAC Hash Chain, Append-Only Trigger, Checkpoint Verifier)
+  User Prompt
+       │
+       ▼
+  Hybrid Detector ──► NFKC + Indic Digit Normalizer ─► Regex + Checksums (Verhoeff / Luhn / GSTIN) ─► Optional spaCy NER
+       │
+       ▼
+  Policy Engine   ──► Per-entity rules (Tokenize / Mask / Redact / Allow / Block, fail-closed)
+       │
+       ├──► AES-256-GCM Vault (Local in-process or Envelope-Encrypted Redis)
+       │
+       ▼
+  External LLM    ──► Sees only typed tokens (e.g., <PAN_a1b2c3d4>)
+       │
+       ▼
+  Local Token Restoration ──► Stream-safe SSE / response detokenization for authorized callers
 ```
 
 ---
 
-## Reproducible Benchmarks
+## Supported Indian Identifiers
 
-### 1. Load & Latency
-- **Scope:** `50` concurrent users, `2m` duration, `1` Uvicorn worker, `LLM_PROVIDER=mock`, short & 1-page text, Windows 11, Intel 12-core, `0.00%` error rate.
-- **Optimization:** Offloaded CPU-bound detection/policy calls from the async event loop (`run_in_threadpool`) and added cue-gated/batched NER (`nlp.pipe`).
-- *(Run `locust -f tests/load/locustfile.py --headless -u 50 -r 5 -t 2m` and `python -m scripts.generate_t14_report` to regenerate `docs/t14-eval-perf-report.md`.)*
+| Entity | Validation Rule | Default Policy Action |
+| :--- | :--- | :--- |
+| **Aadhaar** (`AADHAAR`) | 12-digit format (`[2-9]`) + Verhoeff checksum + context scoring | `tokenize` (keep last 4) |
+| **PAN** (`PAN`) | `[A-Z]{5}[0-9]{4}[A-Z]` + 4th-char holder code | `tokenize` (keep last 2) |
+| **GSTIN** (`GSTIN`) | 15-char format + valid state code + base-36 mod-36 check char | `mask` (keep last 3) |
+| **IFSC** (`IFSC`) | `^[A-Z]{4}0[A-Z0-9]{6}$` bank + branch code format | `allow` |
+| **UPI ID** (`UPI_ID`) | `user@psp` handle syntax (excludes dotted email domains) | `tokenize` |
+| **Phone** (`PHONE`) | Indian mobile (`+91` / `0` / `[6-9]` 10-digit) format | `mask` (keep last 4) |
+| **Email** (`EMAIL`) | RFC-style local + dotted domain + alphabetic TLD | `tokenize` |
+| **Person Name** (`PERSON`) | Cue-gated / batched `spaCy` NER (`en_core_web_sm`) | `tokenize` |
 
-### 2. Evaluation Splits & Red-Team Summary
-| Split | Sample Size (`n`) | Recall (95% Wilson CI) | Over-Masking Rate (95% Wilson CI) |
-| --- | ---: | --- | --- |
-| `dev (tuned)` (`tests/eval/rag_eval_set.json`) | `35` questions | `100.0%` (`0` leaks) | — |
-| `small held-out (partially seen)` (`tests/eval/rag_eval_heldout.json`) | `17` PII, `8` hard neg | **82.4%** (`14/17`, CI `59.0%–93.8%`) | **0.00%** (`0/8`) |
-| `final held-out (untuned)` (`tests/eval/final_heldout.json`, `seed=99991`) | `320` PII, `120` hard neg | **87.5%** (`280/320`, CI `83.4%–90.7%`) | **0.00%** (`0/120`, CI `0.00%–3.10%`) |
-
-- **Adversarial Red-Team Suite (`scripts/run_redteam_observability.py`):** **27 / 32 pass** (covers obfuscation, zero-width chars, JSON/Markdown, `401`/`403`, cross-tenant isolation, and `429` bursts). Of the 5 remaining items, `1` (`IFSC` allowed by `default_policy.yaml`) is an intentional policy decision, while the other `4` (dot-split phone, base64 payload, unseen titleless Indian names) point to **stronger Indic name detection** as Next Step #1.
-
-### Known Limits
-- **Unseen titleless Indian `PERSON` names (Next Step #1 — stronger Indic name detection):** Without title prefixes (`Mr.`, `Smt.`, `Name:`), `en_core_web_sm` misses some unseen Indian names (accounting for the `3 / 17` small held-out and `40 / 320` final held-out misses).
-- **Base64-encoded PII:** Base64-encoded payloads are not decoded prior to detection.
-- **Dot-separated phone numbers:** Only space and hyphen separators are normalized/matched for `PHONE` (e.g., `+91.98765.43210` is not matched).
-- **IFSC allowed by default:** `app/policy/default_policy.yaml` sets `IFSC` to `allow` (non-personal branch identifier); switch to `mask` or `tokenize` if required by your tenant policy.
-- **Fixed-window rate limiting:** Allows up to ~2x burst across window boundaries (see [ADR-0003](file:///c:/Users/nk200/OneDrive/project/PROJECT01/docs/adr/0003-fixed-window-rate-limiting.md)).
+> Also includes recognizers for `AADHAAR_VID`, `CARD_NUMBER` (Luhn), `BANK_ACCOUNT`, `DOB`, `VOTER_ID`, `PASSPORT`, `VEHICLE_REG`, `PIN_CODE`, `LOCATION`, and `ORG`. See [`app/policy/default_policy.yaml`](app/policy/default_policy.yaml) to customize actions.
 
 ---
 
-## Digital Personal Data Protection (DPDP) Act, 2023 — Technical Alignment
+## Deployment Modes & Benchmarks
 
-> **Legal Disclaimer:** This mapping is an engineering reference describing technical safeguards implemented in IndiaPII Shield. It does **not** constitute legal advice and does **not** certify formal compliance with India's Digital Personal Data Protection (DPDP) Act, 2023.
+### Deployment Modes
 
-| DPDP Principle | Technical Safeguard in IndiaPII Shield |
-| --- | --- |
-| **Data Minimization & Purpose Limitation** | Policy-driven `redact`, `mask`, `tokenize`, and `block` actions sanitize prompts and RAG chunks before external LLM or vector DB storage; vector payloads store metadata and sanitized text only. |
-| **Security Safeguards** | Envelope encryption (AES-256-GCM with per-session DEKs, HKDF-derived keys, canonical `v1\|tenant\|session\|token` AAD), keyed HMAC-SHA256 API-key hashing, and strict tenant derivation from authenticated keys. |
-| **Accountability & Breach Auditability** | Append-only PostgreSQL audit log with `pg_advisory_xact_lock`, keyed HMAC hash chaining, `BEFORE UPDATE OR DELETE` trigger, checkpoint verification, and zero-PII logging. |
-| **Storage Limitation & Erasure** | Redis session hashes govern both DEK and token entries under a single TTL, with admin-only `delete_session` and KEK rotation (`rotate_kek`). |
+| Feature | Mode 1: Lightweight Python SDK / CLI | Mode 2: Multi-Tenant FastAPI + Qdrant RAG Gateway |
+| :--- | :--- | :--- |
+| **Install** | `pip install indiapii-shield` (`+[ner]` optional) | `pip install "indiapii-shield[server]"` or `docker compose up --build` |
+| **Runtime** | In-process library + `indiapii` CLI | FastAPI proxy, PostgreSQL, Redis, Qdrant, ARQ worker |
+| **Vault** | In-memory `LocalAESVault` (`AES-256-GCM`) | Envelope-encrypted Redis vault (`DEK` + `HKDF` + TTL) |
+| **Auth & Audit** | Single-app / local session | HMAC-SHA256 API keys, rate limiter, hash-chained PostgreSQL audit log |
+| **RAG Ingestion** | — | Sanitize-before-chunk pipeline (PDF/DOCX/CSV/TXT + Tesseract OCR) |
 
----
+### Held-Out Benchmarks
 
-## Quickstart (`LLM_PROVIDER=mock`)
+Measured on the untuned held-out evaluation split ([`results/v1_1_heldout_eval.json`](results/v1_1_heldout_eval.json)):
 
-### Local (Python 3.12+)
-```powershell
-.\.venv\Scripts\Activate.ps1
-$env:AUDIT_HMAC_KEY = "replace-with-32-byte-random-secret"
-$env:VAULT_MASTER_KEY = "<base64-encoded-32-byte-key>"
-$env:LLM_PROVIDER = "mock"
-$env:API_KEYS_JSON = '[{"key":"alpha-test-key","tenant_id":"tenant_alpha","permissions":["sanitize","detokenize","documents","query","proxy"],"role":"pii-processor"}]'
-uvicorn app.api.main:create_app --factory --host 0.0.0.0 --port 8000
-```
+- **Structured ID Recall:** `100.0%` (`280 / 280`)
+- **Title-less `PERSON` Name Recall:** `82.5%` (`33 / 40`)
+- **Overall Recall:** `97.81%` (`313 / 320`) | **Over-Masking Rate:** `9.17%` (`11 / 120`)
+- **Latency:** `8.51 ms` p50 · `15.11 ms` p95
 
-### Docker Compose
-```bash
-cp .env.example .env
-# Populate REDIS_PASSWORD, POSTGRES_PASSWORD, VAULT_MASTER_KEY, AUDIT_HMAC_KEY, and API_KEYS_JSON in .env (never commit .env)
-docker compose up --build
-```
-The Compose stack runs `postgres` (with persistent `pgdata` volume), `redis` (password-protected, internal network only), one-shot `migrate` (`alembic upgrade head`), `api` (`127.0.0.1:8000`, healthchecked on `/healthz`), and `worker` (`arq workers.ingest_worker.WorkerSettings`). In production, replace `API_KEYS_JSON` with a database-backed `ApiKeyStore` and managed KMS `KeyProvider`.
-
-
-
-
-
-
-## IndiaPII Shield v1.0.0
-
-A PII firewall for LLM and RAG pipelines, built around Indian identifiers and the DPDP Act 2023. It supports DPDP-aligned technical safeguards; it does not certify legal compliance.
-
-### Highlights
-- **Hybrid detection:** Checksum-validated regex for Indian IDs plus cue-gated/batched NER for names and places
-- **Reversible tokenization vault:** Envelope-encrypted (`AES-256-GCM`) per-session keys with TTL preservation
-- **OpenAI-compatible proxy:** Streaming token restoration via lookahead SSE `StreamTokenBuffer`
-- **Tamper-evident audit log:** Hash-chained PostgreSQL audit sink with `GET /v1/audit/verify`
-- **Multi-tenant security:** Keyed HMAC-SHA256 API authentication with key-derived tenant isolation and per-tenant Redis rate limits
-
-### Measured Results (`docs/t14-eval-perf-report.md`)
-- **Final held-out set (`seed = 99991`, untuned, run once, `n = 320` across 40 docs):**
-  - **Structured IDs (`AADHAAR`, `PAN`, `GSTIN`, `UPI`, `PHONE`, `EMAIL`, `BANK_ACCOUNT`):** `280/280` = **100.0%** (`95% CI: 98.7%–100.0%`)
-  - **Title-less `PERSON` names:** `0/40` = **0.0%** (`95% CI: 0.0%–8.8%`)
-  - **Overall blended recall:** `280/320` = **87.5%** (`95% CI: 83.4%–90.7%`)
-  - **Over-masking (hard negatives):** `0/120` = **0.0%** (`95% CI: 0.0%–3.1%`)
-- **Red team:** `27/32` adversarial probes passed; `IFSC` allowed by default policy and 4 evasion misses documented under `Known Limits`
-- **Performance (50 concurrent users, 2m, 1 Uvicorn worker, `LLM_PROVIDER=mock`, short & 1-page text, Windows 11 Intel 12-core):** Aggregated `p50` `210 → 26 ms` (`8.1x`), `p95` `600 → 190 ms` (`3.2x`), throughput `87.5 → 136.3 RPS` (`0.00%` error rate)
-- **Container hardening:** Docker/Compose stack statically reviewed (pinned `python:3.12.8-slim-bookworm`, non-root `appuser`, `cap_drop: [ALL]`, internal-only Redis/Postgres); CI smoke test added in `v1.1`.
-
-### Known Limits
-- **Lowercase non-capitalized names** (e.g., `arun sharma`): `en_core_web_sm` relies on capitalization cues.
-- **Newline-split / dot-separated phone numbers** (e.g., `98765-\n43210`, `98765.43210`).
-- **Spelled-out numbers** (e.g., `nine eight seven`) and **base64-encoded payloads**.
-- **`IFSC` allowed by default policy** (intentional design decision; configurable per tenant).
+> **DPDP Act Disclaimer:** IndiaPII Shield provides engineering safeguards aligned with India's Digital Personal Data Protection (DPDP) Act, 2023 (data minimization, envelope encryption, append-only zero-PII audit logs). It does not constitute legal advice or certify formal regulatory compliance.
