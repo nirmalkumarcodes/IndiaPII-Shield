@@ -1,7 +1,8 @@
-"""Dev (seed=42) and single-shot held-out (seed=202611) evaluation for v1.1."""
+"""Dev (seed=42) and held-out evaluation with Precision/Recall/F1."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import random
@@ -22,20 +23,67 @@ UPI_HANDLES = ["okicici", "okaxis", "ybl", "paytm", "ibl"]
 EMAIL_DOMAINS = ["example.in", "testmail.co.in", "sample.org"]
 
 FIRST_NAMES = [
-    "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan",
-    "Krishna", "Ishaan", "Ananya", "Diya", "Saanvi", "Aadhya", "Kiara", "Pari",
-    "Rohan", "Kavya", "Meera", "Nikhil", "Priya", "Siddharth", "Tanvi", "Varun",
+    "Aarav",
+    "Vivaan",
+    "Aditya",
+    "Vihaan",
+    "Arjun",
+    "Sai",
+    "Reyansh",
+    "Ayaan",
+    "Krishna",
+    "Ishaan",
+    "Ananya",
+    "Diya",
+    "Saanvi",
+    "Aadhya",
+    "Kiara",
+    "Pari",
+    "Rohan",
+    "Kavya",
+    "Meera",
+    "Nikhil",
+    "Priya",
+    "Siddharth",
+    "Tanvi",
+    "Varun",
 ]
 LAST_NAMES = [
-    "Sharma", "Verma", "Patel", "Reddy", "Nair", "Iyer", "Kulkarni", "Deshmukh",
-    "Joshi", "Mehta", "Gupta", "Singh", "Bhat", "Rao", "Menon", "Choudhary",
+    "Sharma",
+    "Verma",
+    "Patel",
+    "Reddy",
+    "Nair",
+    "Iyer",
+    "Kulkarni",
+    "Deshmukh",
+    "Joshi",
+    "Mehta",
+    "Gupta",
+    "Singh",
+    "Bhat",
+    "Rao",
+    "Menon",
+    "Choudhary",
 ]
 
 HARD_NEGATIVES_POOL = [
-    "Pune Hub", "Hyderabad Desk", "Kolkata Branch", "Chennai Office",
-    "Bengaluru Center", "Mumbai Depot", "Delhi Warehouse", "Jaipur Unit",
-    "Invoice Summary", "Order Reference", "Quarterly Report", "Support Ticket",
-    "National Highway", "Metro Station", "Express Delivery", "Standard Plan",
+    "Pune Hub",
+    "Hyderabad Desk",
+    "Kolkata Branch",
+    "Chennai Office",
+    "Bengaluru Center",
+    "Mumbai Depot",
+    "Delhi Warehouse",
+    "Jaipur Unit",
+    "Invoice Summary",
+    "Order Reference",
+    "Quarterly Report",
+    "Support Ticket",
+    "National Highway",
+    "Metro Station",
+    "Express Delivery",
+    "Standard Plan",
 ]
 
 
@@ -118,6 +166,20 @@ def build_dataset(seed: int, num_docs: int = 40) -> list[dict[str, Any]]:
     return docs
 
 
+def _prf_metrics(tp: int, fp: int, fn: int) -> dict[str, Any]:
+    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "f1": round(f1, 4),
+    }
+
+
 def evaluate(docs: list[dict[str, Any]]) -> dict[str, Any]:
     os.environ["NER_CUE_GATING"] = "false"
     ner = NerRecognizer()
@@ -127,10 +189,12 @@ def evaluate(docs: list[dict[str, Any]]) -> dict[str, Any]:
     # Warmup
     _ = detect(docs[0]["text"], use_ner=True, ner_recognizer=ner)
 
-    person_caught = 0
-    person_total = 0
-    structured_caught = 0
-    structured_total = 0
+    person_tp = 0
+    person_fp = 0
+    person_fn = 0
+    structured_tp = 0
+    structured_fp = 0
+    structured_fn = 0
     hn_masked = 0
     hn_total = 0
     latencies_ms: list[float] = []
@@ -153,41 +217,104 @@ def evaluate(docs: list[dict[str, Any]]) -> dict[str, Any]:
         for item in doc["pii"]:
             caught = item["value"] not in sanitized
             if item["type"] == "PERSON":
-                person_total += 1
                 if caught:
-                    person_caught += 1
+                    person_tp += 1
+                else:
+                    person_fn += 1
+            elif caught:
+                structured_tp += 1
             else:
-                structured_total += 1
-                if caught:
-                    structured_caught += 1
+                structured_fn += 1
 
         for hn in doc["hard_negatives"]:
             hn_total += 1
             if hn not in sanitized:
                 hn_masked += 1
+                hn_start = doc["text"].find(hn)
+                hn_end = hn_start + len(hn) if hn_start >= 0 else -1
+                matched_types = {
+                    c.entity_type
+                    for c in cands
+                    if hn_start >= 0
+                    and c.start < hn_end
+                    and c.end > hn_start
+                    and (
+                        policy.entities[c.entity_type].action
+                        if c.entity_type in policy.entities
+                        else policy.default_action
+                    )
+                    != "allow"
+                }
+                if "PERSON" in matched_types or not matched_types:
+                    person_fp += 1
+                else:
+                    structured_fp += 1
 
-    total_caught = person_caught + structured_caught
+    person_total = person_tp + person_fn
+    structured_total = structured_tp + structured_fn
+    total_caught = person_tp + structured_tp
     total_pii = person_total + structured_total
+    overall_fp = person_fp + structured_fp
+    overall_fn = person_fn + structured_fn
     latencies_sorted = sorted(latencies_ms)
     p50 = statistics.median(latencies_sorted)
     p95_idx = min(len(latencies_sorted) - 1, int(0.95 * len(latencies_sorted)))
     p95 = latencies_sorted[p95_idx]
 
     return {
-        "person_recall": {"caught": person_caught, "total": person_total, "pct": round(100 * person_caught / person_total, 2)},
-        "structured_recall": {"caught": structured_caught, "total": structured_total, "pct": round(100 * structured_caught / structured_total, 2)},
-        "overall_recall": {"caught": total_caught, "total": total_pii, "pct": round(100 * total_caught / total_pii, 2)},
-        "over_masking_rate": {"masked": hn_masked, "total": hn_total, "pct": round(100 * hn_masked / hn_total, 2)},
+        "person": _prf_metrics(person_tp, person_fp, person_fn),
+        "structured": _prf_metrics(structured_tp, structured_fp, structured_fn),
+        "overall": _prf_metrics(total_caught, overall_fp, overall_fn),
+        "person_recall": {
+            "caught": person_tp,
+            "total": person_total,
+            "pct": round(100 * person_tp / person_total, 2),
+        },
+        "structured_recall": {
+            "caught": structured_tp,
+            "total": structured_total,
+            "pct": round(100 * structured_tp / structured_total, 2),
+        },
+        "overall_recall": {
+            "caught": total_caught,
+            "total": total_pii,
+            "pct": round(100 * total_caught / total_pii, 2),
+        },
+        "over_masking_rate": {
+            "masked": hn_masked,
+            "total": hn_total,
+            "pct": round(100 * hn_masked / hn_total, 2),
+        },
         "latency_ms": {"p50": round(p50, 2), "p95": round(p95, 2)},
     }
 
 
 def main() -> None:
-    dev_docs = build_dataset(seed=42, num_docs=40)
+    parser = argparse.ArgumentParser(description="Run IndiaPII Shield evaluation.")
+    parser.add_argument(
+        "--seed", type=int, default=None, help="Run single evaluation for a specific seed."
+    )
+    parser.add_argument(
+        "--num-docs", type=int, default=40, help="Number of synthetic documents to generate."
+    )
+    parser.add_argument("--output", type=Path, default=None, help="Optional JSON output path.")
+    args = parser.parse_args()
+
+    if args.seed is not None:
+        docs = build_dataset(seed=args.seed, num_docs=args.num_docs)
+        res = evaluate(docs)
+        payload = {"seed": args.seed, "num_docs": args.num_docs, **res}
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        print(f"EVAL (seed={args.seed}):", json.dumps(payload, indent=2))
+        return
+
+    dev_docs = build_dataset(seed=42, num_docs=args.num_docs)
     dev_res = evaluate(dev_docs)
     print("DEV (seed=42):", json.dumps(dev_res, indent=2))
 
-    heldout_docs = build_dataset(seed=202611, num_docs=40)
+    heldout_docs = build_dataset(seed=202611, num_docs=args.num_docs)
     heldout_path = Path("tests/eval/v1_1_heldout.json")
     heldout_path.parent.mkdir(parents=True, exist_ok=True)
     heldout_path.write_text(json.dumps(heldout_docs, indent=2), encoding="utf-8")
